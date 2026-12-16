@@ -1,2 +1,36 @@
-# rede-express
-rede-express
+# Rede Express — Gestão de redes de proteção
+**Bacuri Digital | versão 1.0.0-rc.1 (candidata à homologação)**
+
+Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependências Composer. Reimplementação do fluxo de orçamento do sistema Rede & Cia com arquitetura SaaS. Não sobrescreve o legado.
+
+## Funcionalidades
+- Administração geral: empresas ativas/bloqueadas, plano, mensalidade contratada e vencimento. Provisionamento manual seguro via terminal.
+- Banco central com usuários e cadastro de empresas, mais um banco operacional exclusivo por empresa e credenciais cifradas. Cada requisição operacional resolve o banco pela sessão e cadastro central; não pelo ID informado na URL.
+- Clientes, imóveis, orçamentos com até 300 ambientes, cálculo por item, desconto à vista, parcelamento sem desconto, duplicação, CSV, proposta imprimível (salvar em PDF pelo navegador), link WhatsApp com mensagem.
+- CRM por situação com pesquisa, totais, cinco oportunidades iniciais por etapa e expansão individual, agenda, equipes, materiais, movimentações de estoque e saldos, financeiro com contas e pagamentos registrados manualmente, garantias, auditoria básica.
+- Personalização da marca, preço padrão e informações comerciais da empresa, usuários gestor/operador, mudança de senha.
+- Landing page animada e identidade visual próprias. Galeria com captura real do CRM em produção e imagens históricas renderizadas localmente.
+
+## Instalação
+Leia [docs/INSTALACAO-CPANEL.md](docs/INSTALACAO-CPANEL.md). O diretório público deve ser exclusivamente `public/`. Nunca exponha `private/`, `cli/`, arquivos SQL ou o config com credenciais. O ZIP não inclui dados reais, senhas originais ou configuração de produção.
+
+## Desenvolvimento
+`php tests/calc.php` verifica as regras principais de cálculo. Os testes HTTP locais foram executados em uma cópia com adaptador SQLite de teste (arquivo tests/sqlite-adapter.php), pois o ambiente local não disponibilizava PDO MySQL. O adaptador não é carregado pelo produto. O deploy MariaDB precisa de homologação conforme o checklist. O JavaScript e a responsividade em navegador não foram testados de ponta a ponta porque a navegação Chromium local estava bloqueada pela política do ambiente. As telas PNG foram renderizadas a partir do HTML/CSS retornado pelo PHP com dados fictícios, com ajustes de layout para o renderizador e sem execução de JS.
+
+## Escopo e limites
+MVP, não produção homologada. Cobrança manual (sem gateway, fatura ou suspensão automática por vencimento), CRM de orçamentos (sem leads externos), PDF pelo navegador (sem arquivo PDF gerado no servidor), WhatsApp por link (sem API), estoque e financeiro básicos (sem NF-e, conciliação, travamento de saldo negativo, apuração contábil por serviço, integração bancária, relatórios avançados ou custos automáticos de instalação), auditoria parcial. Não há upload de anexos, recuperação por e-mail, MFA ou gestão granular de permissões. O operador acessa os módulos operacionais, inclusive financeiro, e o gestor também configura usuários e marca. Sem exclusão de registros na interface. A migração precisa de revisão de divergências de valores, registros inválidos e dados duplicados. Não importa senhas legadas, logs ou arquivos anexos; usuários novos devem ser cadastrados.
+
+## Licenciamento
+Código destinado à Bacuri Digital. Não publicar em repositório público sem decisão do proprietário. Não inclui arquivos de terceiros do sistema antigo.
+
+## Galeria
+
+### CRM / Funil — captura real da versão 0.1.9
+
+![CRM em produção com dados fictícios](docs/screenshots/crm-producao.webp)
+
+As outras imagens da pasta `docs/screenshots` são registros históricos da versão inicial, não capturas atuais.
+
+## Atualizações
+
+Consulte [CHANGELOG.md](CHANGELOG.md) e [docs/ATUALIZACAO.md](docs/ATUALIZACAO.md).

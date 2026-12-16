@@ -1,0 +1,76 @@
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#173349;background:#f3f6f8;--green:#087f70;--nav:#102f43;--line:#dce5e9}*{box-sizing:border-box}body{margin:0}a{color:var(--green);text-decoration:none}button,input,select,textarea{font:inherit}button,.btn{background:var(--green);border:0;color:white;padding:11px 17px;border-radius:8px;cursor:pointer;font-weight:650;display:inline-block}button.secondary,.btn.secondary{background:#e5efef;color:#174b50}input,select,textarea{width:100%;border:1px solid #cbd8de;border-radius:7px;padding:10px;background:#fff;color:#173349}textarea{min-height:80px}label{display:block;font-size:13px;font-weight:650;margin:8px 0}label input,label select,label textarea{display:block;margin-top:5px;font-weight:400}h1{font-size:30px;letter-spacing:-1px;margin:0 0 8px}h2{font-size:19px;margin:0 0 15px}h3{margin:0 0 7px}p{line-height:1.55}small,.muted{color:#617786}.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:white;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.5px;color:inherit}.brand img{width:43px;height:43px}.brand small{display:block;font-size:10px;letter-spacing:1.1px;color:#a9c8d3}.nav{margin:30px 0}.nav a{display:block;color:#c4d6df;padding:10px 13px;border-radius:7px;margin:3px 0;font-size:14px}.nav a.active,.nav a:hover{background:#245369;color:#fff}.nav small{display:block;color:#83a7b7;padding:14px 13px 4px;text-transform:uppercase;font-size:10px;letter-spacing:1px}.main{padding:30px 34px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:10px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:20px;box-shadow:0 2px 8px #19374706}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:16px}.metric{font-size:28px;font-weight:800;margin-top:10px;letter-spacing:-.7px}.tag{background:#e0f2eb;color:#096454;padding:5px 9px;border-radius:30px;font-size:12px;white-space:nowrap}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #e5ecef;vertical-align:top}th{color:#607a87;font-size:12px;background:#f5f8fa}td a{font-weight:650}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.notice{padding:13px;border-radius:8px;background:#e1f5ed;margin-bottom:16px}.error{background:#fee7e4;color:#8d2218}.login{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#102f43,#0d7069)}.login .panel{width:min(440px,100%);padding:35px}.login .brand small{color:#507583}.hero{background:#102f43;color:#fff;padding:65px max(5vw,24px)}.hero h1{font-size:clamp(35px,5vw,65px);max-width:850px;line-height:1.05}.hero p{max-width:690px;color:#c8e0e8;font-size:19px}.landing{max-width:1200px;margin:auto;padding:36px 24px}.bar{height:10px;border-radius:20px;background:#e9f0f1;overflow:hidden;margin:8px 0 15px}.bar span{display:block;background:#14a28b;height:100%;border-radius:20px}.quote-line{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;align-items:end;margin:10px 0}.quote-line button{padding:10px}.print{max-width:850px;margin:25px auto}.mobile-toggle{display:none}@media(max-width:760px){.shell{display:block}.sidebar{height:auto;position:static;padding:14px}.nav{display:flex;overflow:auto;margin:14px 0 0;gap:4px}.nav small{display:none}.nav a{white-space:nowrap}.main{padding:20px 14px}.top{align-items:flex-start;flex-direction:column}.quote-line{grid-template-columns:1fr 1fr}.quote-line label:first-child{grid-column:span 2}.panel{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:22px}}@media(max-width:400px){.grid{grid-template-columns:1fr}}@media print{body{background:white}.no-print{display:none!important}.panel{box-shadow:none;border:none}.print{margin:0;max-width:none}tr{break-inside:avoid}}
+
+/* Navegação de orçamento e proposta */
+.quote-actions{display:flex;gap:6px;flex-wrap:wrap}.quote-actions .btn{font-size:12px;padding:7px 10px;white-space:nowrap}.quote-nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:18px}.quote-nav>a{font-weight:650}.quote-tabs{display:flex;flex-wrap:wrap;gap:5px;flex-basis:100%;background:#e7eef1;border-radius:9px;padding:5px}.quote-tabs>*{padding:10px 15px;border-radius:6px;font-size:14px;font-weight:650}.quote-tabs [aria-current=page]{background:#fff;color:#087f70;box-shadow:0 1px 4px #17334918}.quote-nav p{margin:0}.quote-footer{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;z-index:2}.quote-footer a{padding:8px}.print{margin:0 auto 20px}.quote-nav .actions{flex-wrap:wrap}@media(max-width:760px){.quote-footer{position:static}.quote-tabs>*{flex:1 1 130px}.quote-footer button{width:100%}}@media print{.shell{display:block!important}.sidebar,.top,.quote-nav,.notice{display:none!important}.main{padding:0!important}.print{margin:0!important;max-width:none!important;padding:0!important}.print table{width:100%}}
+
+/* Rede Express 0.1.3: identidade, navegação e medidas */
+.brand{font-weight:600;letter-spacing:-.3px}.brand small{font-weight:500;letter-spacing:.8px}h1{font-weight:650;letter-spacing:-.5px}h2,h3,label,button,.btn{font-weight:600}.metric{font-weight:650}.sidebar{padding:16px 12px;scrollbar-width:thin}.sidebar .brand{margin:0 0 10px}.nav{margin:8px 0}.nav a{padding:5px 10px;margin:1px 0;font-size:13px;line-height:1.25}.nav small{padding:8px 10px 2px;font-size:9px;letter-spacing:1px}.sidebar p{margin:6px 0;font-size:11px}.sidebar form button{padding:6px 12px}.panel{padding:18px}.main{padding:24px 28px}.top{margin-bottom:18px}.quote-line{grid-template-columns:minmax(125px,2fr) repeat(3,minmax(85px,1fr)) minmax(100px,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px}.line-result{display:grid;gap:3px;font-size:13px}.line-result output:last-child{font-weight:600}.status-0{background:#e9eef2;color:#415567}.status-1{background:#e3eef9;color:#225785}.status-2{background:#fff0d2;color:#795209}.status-3{background:#dff3e9;color:#11634c}.status-4{background:#fae5e3;color:#9c322b}.status-5{background:#e2eaf8;color:#354f85}.bar.status-0 span{background:#8796a3}.bar.status-1 span{background:#5085b5}.bar.status-2 span{background:#ce932c}.bar.status-3 span{background:#128473}.bar.status-4 span{background:#c65e55}.bar.status-5 span{background:#526a9c}@media(max-width:1050px){.quote-line{grid-template-columns:repeat(3,minmax(0,1fr))}.quote-line label:first-child{grid-column:span 2}}@media(max-width:760px){.main{padding:16px 12px}.sidebar{padding:12px}.nav{display:flex;overflow:auto}.nav small{display:none}.quote-line{grid-template-columns:repeat(2,minmax(0,1fr))}.quote-line label:first-child{grid-column:span 2}.panel{padding:14px}}
+
+/* Rede Express 0.1.5 — layout adaptável e funil compacto */
+@media screen {
+  .dashboard-overview {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px;margin-bottom:20px}
+  .dashboard-overview>.panel {min-width:0;margin-bottom:0;align-self:start}
+  .funnel-label {display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.35}
+  .funnel-label small:last-child {white-space:nowrap;font-variant-numeric:tabular-nums}
+  .funnel-row+.funnel-row {margin-top:9px}
+  .funnel-panel .bar {height:7px;margin:4px 0 0}
+  .upcoming-panel p {margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  .grid>* ,.fields>* ,.quote-line>* {min-width:0}
+  .panel,.metric,.top>div {min-width:0;overflow-wrap:anywhere}
+  .metric {font-size:clamp(19px,2.1vw,28px)}
+  .table {max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .table table {min-width:520px}
+  .panel:has(>table) {overflow-x:auto}
+  .panel>table {min-width:520px}
+  img {max-width:100%}
+  .fields {grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+  .top .tag {white-space:normal;max-width:100%;overflow-wrap:anywhere}
+  @media(max-width:980px) {
+    .shell {grid-template-columns:200px minmax(0,1fr)}
+    .main {padding:20px 16px}
+    .dashboard-overview {grid-template-columns:1fr}
+  }
+  @media(max-width:760px) {
+    .shell {display:block}
+    .sidebar {display:flex;flex-wrap:wrap;align-items:center;gap:10px;overflow:visible}
+    .sidebar .brand {flex:1 1 175px;margin:0;min-width:0}
+    .sidebar .brand img {flex:none;width:36px;height:36px}
+    .sidebar .nav {flex:1 0 100%;margin:0;max-width:100%;display:flex;overflow:auto}
+    .sidebar.menu-ready .mobile-toggle {display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:8px 12px}
+    .sidebar.menu-ready:not(.menu-open) .nav {display:none}
+    .sidebar.menu-ready.menu-open .nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:3px}
+    .sidebar.menu-ready.menu-open .nav small {display:block;grid-column:1/-1;padding:8px 8px 2px}
+    .sidebar .nav a {min-height:44px;display:flex;align-items:center;white-space:normal;overflow-wrap:anywhere}
+    .sidebar>form {margin:0}
+    .sidebar>form button {min-height:44px}
+    .sidebar>p {display:none}
+    .main {padding:16px 12px}
+    .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .dashboard-overview {grid-template-columns:1fr;gap:12px}
+    .panel {padding:14px;margin-bottom:12px}
+    .metric {font-size:clamp(19px,4vw,24px)}
+    input,select,textarea {font-size:16px;min-height:44px;min-width:0}
+    button,.btn {min-height:44px}
+    .quote-line {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .quote-line .line-result {grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between}
+    .quote-tabs>* {flex:1 1 130px}
+    .quote-footer {position:static}
+    .login {padding:14px}
+    .login .panel {padding:20px}
+    .print {min-width:0}
+  }
+  @media(max-width:400px) {
+    .grid {grid-template-columns:1fr}
+    .quote-line {grid-template-columns:1fr 1fr}
+    .sidebar .brand {flex-basis:100%}
+  }
+}
+@media print {.print>table {min-width:0;width:100%}.print {overflow:visible!important}}
+
+
+/* Rede Express 0.1.6 — CRM / Funil em quadro kanban responsivo */
+.crm-board{display:grid;grid-template-columns:repeat(6,minmax(260px,1fr));gap:14px;align-items:start;overflow-x:auto;padding-bottom:6px;overscroll-behavior-x:contain}.crm-col{margin-bottom:0;display:flex;flex-direction:column;min-width:260px;max-height:calc(100vh - 210px)}.crm-col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.crm-col-head h2{margin:0;font-size:17px}.crm-col-body{overflow:auto;padding-right:4px}.crm-card{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}.crm-card:first-child{border-top:0;padding-top:0}.crm-title{font-weight:600;line-height:1.35;display:block}.crm-meta{margin:0;color:#49606e;line-height:1.35}.crm-value{margin:0;font-weight:700;font-size:22px;letter-spacing:-.4px}.crm-card form{display:grid;gap:8px}.crm-card label{margin:0}.crm-card button{justify-self:start;min-width:110px}.crm-empty{font-style:italic;margin:4px 0 0}.crm-col .tag{font-variant-numeric:tabular-nums}.crm-board::-webkit-scrollbar,.crm-col-body::-webkit-scrollbar{height:10px;width:10px}.crm-board::-webkit-scrollbar-thumb,.crm-col-body::-webkit-scrollbar-thumb{background:#c9d7de;border-radius:999px}.crm-board::-webkit-scrollbar-track,.crm-col-body::-webkit-scrollbar-track{background:#eef3f5;border-radius:999px}@media(max-width:1200px){.crm-board{grid-template-columns:repeat(6,minmax(240px,1fr))}.crm-col{min-width:240px}}@media(max-width:760px){.crm-board{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}.crm-col{flex:0 0 min(86vw,320px);max-height:none;scroll-snap-align:start}.crm-col-body{max-height:none;overflow:visible}.crm-value{font-size:20px}}
+
+
+/* Rede Express 0.1.7 — CRM sem rolagens laterais internas e responsivo */
+.crm-board{align-items:start;overflow-x:auto;overflow-y:visible;padding-bottom:8px}.crm-col{max-height:none;min-height:0}.crm-col-body{overflow:visible;padding-right:0}.crm-card{gap:6px}.crm-card form{grid-template-columns:1fr auto;align-items:end}.crm-card form button{min-width:96px}.crm-card select{min-width:0}@media(min-width:761px){.crm-board{grid-template-columns:repeat(6,minmax(290px,1fr))}.crm-col{min-width:290px}.crm-col-body{display:grid;gap:0}.crm-col::-webkit-scrollbar,.crm-col-body::-webkit-scrollbar{display:none}}@media(max-width:980px){.crm-board{grid-template-columns:repeat(3,minmax(260px,1fr))}}@media(max-width:760px){.crm-board{display:grid;grid-template-columns:1fr;overflow:visible;gap:12px}.crm-col{flex:none;min-width:0;width:100%}.crm-col-head{margin-bottom:8px}.crm-col-body{display:grid;gap:10px}.crm-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfcfd}.crm-card:first-child{padding-top:12px}.crm-card form{grid-template-columns:1fr}.crm-card button{justify-self:stretch;width:100%}.crm-title{font-size:17px}.crm-value{font-size:18px}}

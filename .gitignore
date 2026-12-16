@@ -1,0 +1,36 @@
+/private/config.php
+*.sqlite
+*.sql.gz
+*.log
+.env
+.env.*
+*.zip
+*.tar.gz
+*.bak
+/backups/
+*.csv
+
+# Credenciais e configuracoes privadas
+/private/config.php
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backups e dados reais
+/backups/
+*.bak
+*.zip
+*.tar.gz
+*.log
+*dump*.sql
+*redeecia*.sql
+
+# Arquivos temporarios
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
