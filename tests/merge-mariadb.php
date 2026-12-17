@@ -12,8 +12,9 @@ try {
     if($name===config()['database']||one($c,'SELECT id FROM empresas WHERE db_name=?',[$name]))throw new RuntimeException('Banco registrado não permitido.');
     $user=trim((string)($argv[2]??''));
     fwrite(STDERR,'Senha do banco de teste: ');
-    system('stty -echo');
-    try{$pass=rtrim((string)fgets(STDIN),"\r\n");}finally{system('stty echo');fwrite(STDERR,PHP_EOL);}
+    $tty=function_exists('stream_isatty')&&stream_isatty(STDIN);
+    if($tty)system('stty -echo');
+    try{$pass=rtrim((string)fgets(STDIN),"\r\n");}finally{if($tty)system('stty echo');fwrite(STDERR,PHP_EOL);}
     $d=connect($name,$user,$pass);
     if(rows($d,'SHOW TABLES'))throw new RuntimeException('Banco de teste deve estar vazio.');
     schema($d,'tenant');merge_schema($d);
@@ -24,7 +25,9 @@ try {
     $items=rows($d,'SELECT * FROM orcamento_itens ORDER BY id');
     $plan=merge_plan($d,1,2);
     check_merge($plan['vinculos_secundario']['imoveis']===[2],'Plano imóveis');
-    $m=merge_apply($d,1,2,'teste');
+    $choices=['endereco'=>'secundario'];
+    $m=merge_apply($d,1,2,'teste',merge_fingerprint($plan),$choices);
+    check_merge(merge_client($d,1)['endereco']==='Rua B','Campo escolhido não aplicado');
     check_merge(!merge_client($d,2)&&merge_links($d,1)['orcamentos']===[1,2],'Transferência');
     try{merge_apply($d,1,3,'teste');throw new LogicException('Encadeamento permitido');}catch(InvalidArgumentException){}
     q($d,"UPDATE clientes SET nome='Alterado' WHERE id=1");
@@ -33,10 +36,13 @@ try {
     q($d,"UPDATE clientes SET nome='Pessoa Exemplo' WHERE id=1");
     merge_undo($d,$m,'teste');
     check_merge(merge_client($d,2)===$plan['secundario'],'Cadastro restaurado');
+    check_merge(merge_client($d,1)===$plan['principal'],'Campos do principal restaurados');
     check_merge(rows($d,'SELECT id,cliente_id,imovel_id,area,bruto,total FROM orcamentos ORDER BY id')===$before,'Orçamentos preservados');
     check_merge(rows($d,'SELECT * FROM orcamento_itens ORDER BY id')===$items,'Medições preservadas');
     check_merge(merge_links($d,2)['imoveis']===[2],'Imóvel restaurado');
     check_merge(one($d,'SELECT revertido FROM cliente_unificacoes WHERE id=?',[$m])['revertido']!==null,'Auditoria');
     try{merge_undo($d,$m,'teste');throw new LogicException('Dupla reversão permitida');}catch(InvalidArgumentException){}
-    echo "OK: unificação, rollback, reversão, auditoria e preservação financeira.\n";
+    try{merge_apply($d,1,2,'teste',merge_fingerprint($plan),['id'=>'secundario']);throw new LogicException('Campo inválido permitido');}catch(InvalidArgumentException){}
+    check_merge(merge_client($d,1)===$plan['principal']&&merge_client($d,2)===$plan['secundario'],'Rollback de escolha inválida');
+    echo "OK: unificação, campos escolhidos, rollback, reversão, auditoria e preservação financeira.\n";
 }catch(Throwable $e){fwrite(STDERR,"FALHA: ".$e->getMessage().PHP_EOL);exit(1);}
