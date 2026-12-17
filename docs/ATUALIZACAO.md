@@ -47,3 +47,11 @@ Requer a base RC.8 íntegra, com controle de integrações e tabelas já prepara
 - Aplique lint e os testes PHP indicados em TESTES.md. Os testes MariaDB usam banco descartável não cadastrado. Testes HTTP exigem cURL, HTTPS da instalação e janela ociosa; usam contas temporárias e não alternam o estado administrativo.
 - Para uma instalação com RC.9.1 a RC.9.4 já homologadas, a consolidação atualiza apenas VERSION, README.md, CHANGELOG.md, docs/TESTES.md e docs/ATUALIZACAO.md. Faça backup prévio desses arquivos, regressão e backup final privado com `php cli/backup.php`. Confirme status das integrações e das unificações separadamente. Preserve permissões de arquivos estáticos existentes.
 - Se necessário, reverta os arquivos alterados a partir do backup anterior correspondente, sem restaurar indiscriminadamente bancos de dados. Valide a restauração de bancos em ambiente descartável; não modifique as habilitações para realizar a consolidação.
+
+## RC.10 — consolidação técnica
+
+A RC.10 não altera schema, permissões ou interface. Os novos módulos são CLI de auditoria, segurança, recuperação, desempenho e revisão, e seus testes. Depois que RC.10.1–10.5 estiverem homologadas, instalar apenas VERSION, README.md, CHANGELOG.md, docs/TESTES.md e docs/ATUALIZACAO.md do mesmo commit. Preservar configuração privada, bancos, chaves e arquivos públicos.
+
+Antes da instalação documental: executar release-gate.php e release-security.php (ambos CLI), e conferir status de integrações e unificações. Depois: conferir VERSION = 1.0.0-rc.10, gerar backup com cli/backup.php e verificar seu identificador com cli/release-restore.php verify BACKUP_ID. Não executar restauração em bancos cadastrados nem repetir testes destrutivos. Não executar init, importação, carga demo ou habilitação automática. Se o backup falhar, investigar antes de considerar a implantação concluída. Em rollback documental, preservar os bancos e a configuração.
+
+Esta consolidação é uma candidata a lançamento; valide o checklist visual e a decisão de escopo em TESTES.md antes da versão estável.
