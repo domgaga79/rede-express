@@ -166,3 +166,15 @@
 .login-password-toggle:hover{background:#e5efef;color:var(--green)}
 .login-password-toggle:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
 .login-password-toggle[hidden],.login-password-toggle svg[hidden]{display:none!important}
+
+/* RC10 — proposta legível, tabela independente e impressão multipágina. */
+.proposal-table th,.proposal-table td{vertical-align:middle}
+.proposal-table th:not(:first-child),.proposal-table td:not(:first-child){white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.proposal-table th:first-child,.proposal-table td:first-child{overflow-wrap:anywhere}
+@media print{
+  .proposal-table{overflow:visible!important}
+  .proposal-table table{width:100%;min-width:0!important}
+  .proposal-table thead{display:table-header-group}
+  .proposal-table tr{break-inside:avoid}
+  .proposal-table th,.proposal-table td{padding:6pt 5pt}
+}
