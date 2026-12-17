@@ -23,14 +23,18 @@ function merge_review_page(PDO $d,array $g,array $e=[]):void {
     echo '<div class="panel"><h2>Resultado previsto</h2><p><b>Cadastro principal: #'.$primary.' · '.h($map[$primary]['nome']).'</b><br>Secundário: #'.$secondary.' · '.h($map[$secondary]['nome']).'</p><div class="grid">';
     metric('Orçamentos',(string)((int)$map[$a]['quotes']+(int)$map[$b]['quotes']));
     metric('Imóveis',(string)((int)$map[$a]['props']+(int)$map[$b]['props']));
-    echo '</div><div class="table"><table><thead><tr><th>Campo</th><th>Preservado</th><th>Arquivado na auditoria</th></tr></thead><tbody>';
+    echo '</div><div class="table"><table><thead><tr><th>Campo</th><th>Principal (original)</th><th>Secundário (original)</th></tr></thead><tbody>';
     foreach(['nome'=>'Nome','telefone'=>'Telefone','email'=>'E-mail','endereco'=>'Endereço'] as $key=>$label)echo '<tr><th>'.h($label).'</th><td>'.h($map[$primary][$key]).'</td><td>'.h($map[$secondary][$key]).'</td></tr>';
     echo '</tbody></table></div><p class="muted">Confira os históricos dos dois clientes. Nenhum cadastro foi modificado.</p>';
     if(merge_pilot($e)&&merge_ready($d)){
         try{
             $plan=merge_plan($d,$primary,$secondary);
             if($plan['principal']!==array_intersect_key($map[$primary],$plan['principal'])||$plan['secundario']!==array_intersect_key($map[$secondary],$plan['secundario'])||count($plan['vinculos_principal']['orcamentos'])!==(int)$map[$primary]['quotes']||count($plan['vinculos_secundario']['orcamentos'])!==(int)$map[$secondary]['quotes']||count($plan['vinculos_principal']['imoveis'])!==(int)$map[$primary]['props']||count($plan['vinculos_secundario']['imoveis'])!==(int)$map[$secondary]['props'])throw new InvalidArgumentException('Dados mudaram. Atualize a prévia.');
-            echo '<form method="post" action="?p=revisar-unificacao" onsubmit="if(this.dataset.sent)return false;this.dataset.sent=1;this.querySelector(\'button\').disabled=true;">'.csrf().'<input type="hidden" name="action" value="merge"><input type="hidden" name="principal" value="'.$primary.'"><input type="hidden" name="secundario" value="'.$secondary.'"><input type="hidden" name="fingerprint" value="'.h(merge_fingerprint($plan)).'"><label>Digite CONFIRMO para unificar<input name="confirmacao" required autocomplete="off"></label><button>Confirmar unificação de demonstração</button></form><p><a href="?p=historico-unificacoes">Histórico e reversão</a></p>';
+            echo '<form method="post" action="?p=revisar-unificacao" onsubmit="if(this.dataset.sent)return false;this.dataset.sent=1;this.querySelector(\'button\').disabled=true;">'.csrf().'<input type="hidden" name="action" value="merge"><input type="hidden" name="principal" value="'.$primary.'"><input type="hidden" name="secundario" value="'.$secondary.'"><input type="hidden" name="fingerprint" value="'.h(merge_fingerprint($plan)).'"><h3>Escolher informações a preservar</h3>';
+            foreach(['nome'=>'Nome','telefone'=>'Telefone','email'=>'E-mail','endereco'=>'Endereço'] as $field=>$label){
+                echo '<label>'.h($label).'<select name="campos['.$field.']"><option value="principal">Principal: '.h($plan['principal'][$field]?:'Não informado').'</option><option value="secundario">Secundário: '.h($plan['secundario'][$field]?:'Não informado').'</option></select></label>';
+            }
+            echo '<label>Digite CONFIRMO para unificar<input name="confirmacao" required autocomplete="off"></label><button>Confirmar unificação de demonstração</button></form><p><a href="?p=historico-unificacoes">Histórico e reversão</a></p>';
         }catch(InvalidArgumentException $ex){echo '<p class="muted">'.h($ex->getMessage()).'</p>';}
     }else echo '<button disabled aria-disabled="true">Unificação ainda não liberada</button>';
     echo '</div>';
