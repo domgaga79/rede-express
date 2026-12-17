@@ -1,5 +1,10 @@
 # Histórico
 
+## 1.0.0-rc.5 — 2026-12-17
+- Painel de qualidade de clientes, exclusivo do gestor, com comparação lado a lado e acesso ao histórico.
+- Normalização de nomes e contatos, sugestões por pontuação e tratamento separado de identificações genéricas.
+- Diagnóstico somente leitura, limitado a 2.000 clientes; sem alteração de schema. Unificação e reversão ainda não implementadas.
+
 ## 1.0.0-rc.4 — 2026-12-16
 - Pesquisa parametrizada, ordenação e paginação no banco para clientes, imóveis e orçamentos.
 - Filtros de situação e data de criação dos orçamentos; histórico paginado por cliente, com imóveis e valor orçado.
