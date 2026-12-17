@@ -14,3 +14,10 @@ check_commercial($m['ticket']==450.0&&$m['area_media']==6.0&&$m['desconto']===10
 $m=commercial_metrics(['n'=>0,'area'=>0,'bruto'=>0,'liquido'=>0,'aprovados'=>0]);
 foreach($m as $v)check_commercial($v===0.0);
 echo "OK: períodos, datas inválidas, métricas comerciais e ausência de registros.\n";
+
+$p=commercial_period(['inicio'=>'2026-03-01','fim'=>'2026-03-31']);
+$prev=commercial_previous($p);
+check_commercial($prev['inicio']==='2026-01-29'&&$prev['fim']==='2026-02-28');
+check_commercial(commercial_previous(commercial_period([]))===null);
+check_commercial(commercial_previous(commercial_period(['inicio'=>'2026-03-01','fim'=>'2026-03-01']))['inicio']==='2026-02-28');
+echo "OK: comparação de intervalos equivalentes.\n";
