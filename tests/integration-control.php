@@ -13,3 +13,12 @@ $e['integracoes_enabled']=true;ic_ok(integration_authorized($e,$u));
 foreach([['perfil'=>'operador','empresa_id'=>2],['perfil'=>'gestor','empresa_id'=>3],['perfil'=>'super','empresa_id'=>2]] as $v)ic_ok(!integration_authorized($e,$v));
 ic_ok(!integration_authorized(array_replace($e,['integracoes_enabled'=>false]),$u));
 echo "OK: controle administrativo explícito, identidade, perfil, escopo fechado e bloqueio por padrão.\n";
+
+$b=['id'=>3,'slug'=>'bacuri','db_name'=>'bacuridi_rede_demo_a','ativo'=>1];
+$br=['empresa_id'=>3,'slug'=>'bacuri','db_name'=>'bacuridi_rede_demo_a','habilitada'=>1];
+ic_ok(integration_scope($b)&&!integration_policy($b,null)&&integration_policy($b,$br));
+ic_ok(!integration_policy($b,$r)&&!integration_policy($e,$br));
+ic_ok(!integration_scope(array_replace($b,['db_name'=>'bacuridi_rede_demo_b'])));
+$b['integracoes_enabled']=true;ic_ok(integration_authorized($b,['empresa_id'=>3,'perfil'=>'gestor']));
+ic_ok(!integration_authorized($b,['empresa_id'=>2,'perfil'=>'gestor']));
+echo "OK: liberação Bacuri individual, bloqueio por padrão e isolamento entre empresas.\n";
