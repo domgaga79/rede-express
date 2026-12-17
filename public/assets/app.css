@@ -91,3 +91,13 @@
 
 /* RC.5 */
 .quality-pair{border-top:1px solid var(--line);padding:14px 0}.quality-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}.quality-person{border:1px solid var(--line);background:#f8fafb;border-radius:9px;padding:13px;min-width:0;margin-bottom:10px}.quality-person p{margin:8px 0}.quality-person .actions{margin-top:8px}@media(max-width:760px){.quality-compare{grid-template-columns:1fr}}
+
+/* RC.5.1 — filtros do histórico de unificações */
+.merge-history-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin:16px 0 18px}
+.merge-history-filters label{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0}
+.merge-history-filters input:not([type=hidden]),.merge-history-filters select{width:100%;min-width:0;margin:0}
+.merge-history-filters .merge-filter-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.merge-history-filters .merge-filter-actions>button,.merge-history-filters .merge-filter-actions>a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;width:auto;margin:0;white-space:nowrap;box-sizing:border-box}
+@media(min-width:1200px){.merge-history-filters{grid-template-columns:repeat(4,minmax(0,1fr)) auto}.merge-history-filters .merge-filter-actions{grid-column:auto}}
+@media(max-width:760px){.merge-history-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.merge-history-filters .merge-filter-actions{grid-column:1/-1}}
+@media(max-width:380px){.merge-history-filters{grid-template-columns:minmax(0,1fr)}}
