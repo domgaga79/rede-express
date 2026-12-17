@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-// Piloto fechado: nenhum tenant real recebe a nova rota nesta etapa.
-function schedule_pilot(?array $e,array $u):bool {
-    return $e!==null&&($e['slug']??null)==='demo-segura'&&($e['db_name']??null)==='bacuridi_rede_demo_b'&&($u['perfil']??null)==='gestor'&&(int)($u['empresa_id']??0)>0&&(int)($u['empresa_id']??0)===(int)($e['id']??0);
-}
+require_once __DIR__.'/integration-control.php';
+
+// Piloto fechado e controle administrativo explícito.
+function schedule_pilot(?array $e,array $u):bool {return integration_authorized($e,$u);}
 function schedule_id(mixed $v):int {
     if(!is_int($v)&&!is_string($v))throw new InvalidArgumentException('Identificador inválido.');
     $s=(string)$v;
