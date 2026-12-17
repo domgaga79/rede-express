@@ -4,9 +4,9 @@ declare(strict_types=1);
 function merge_review_id(mixed $v):int {
     return is_string($v)&&preg_match('/^[1-9][0-9]{0,9}$/D',$v)&&(float)$v<=2147483647?(int)$v:0;
 }
-function merge_review_page(PDO $d,array $g):void {
+function merge_review_page(PDO $d,array $g,array $e=[]):void {
     $a=merge_review_id($g['a']??null);$b=merge_review_id($g['b']??null);
-    echo '<div class="panel"><a href="?p=qualidade">← Voltar à qualidade dos cadastros</a><h2>Revisar possível unificação</h2><p class="muted">Prévia somente leitura. A unificação definitiva permanece indisponível até a homologação de concorrência.</p>';
+    echo '<div class="panel"><a href="?p=qualidade">← Voltar à qualidade dos cadastros</a><h2>Revisar possível unificação</h2><p class="muted">Confira os dois históricos. A execução está restrita ao piloto demonstrativo habilitado.</p>';
     if(!$a||!$b||$a===$b){echo '<p>Selecione dois clientes diferentes.</p></div>';return;}
     $rs=rows($d,'SELECT c.*, (SELECT COUNT(*) FROM orcamentos o WHERE o.cliente_id=c.id) AS quotes,(SELECT COUNT(*) FROM imoveis i WHERE i.cliente_id=c.id) AS props FROM clientes c WHERE c.id IN (?,?)',[$a,$b]);
     $map=array_column($rs,null,'id');
@@ -25,5 +25,13 @@ function merge_review_page(PDO $d,array $g):void {
     metric('Imóveis',(string)((int)$map[$a]['props']+(int)$map[$b]['props']));
     echo '</div><div class="table"><table><thead><tr><th>Campo</th><th>Preservado</th><th>Arquivado na auditoria</th></tr></thead><tbody>';
     foreach(['nome'=>'Nome','telefone'=>'Telefone','email'=>'E-mail','endereco'=>'Endereço'] as $key=>$label)echo '<tr><th>'.h($label).'</th><td>'.h($map[$primary][$key]).'</td><td>'.h($map[$secondary][$key]).'</td></tr>';
-    echo '</tbody></table></div><p class="muted">Confira os históricos dos dois clientes. Nenhum cadastro foi modificado.</p><button disabled aria-disabled="true">Unificação ainda não liberada</button></div>';
+    echo '</tbody></table></div><p class="muted">Confira os históricos dos dois clientes. Nenhum cadastro foi modificado.</p>';
+    if(merge_pilot($e)&&merge_ready($d)){
+        try{
+            $plan=merge_plan($d,$primary,$secondary);
+            if($plan['principal']!==array_intersect_key($map[$primary],$plan['principal'])||$plan['secundario']!==array_intersect_key($map[$secondary],$plan['secundario']))throw new InvalidArgumentException('Dados mudaram. Atualize a prévia.');
+            echo '<form method="post" action="?p=revisar-unificacao">'.csrf().'<input type="hidden" name="action" value="merge"><input type="hidden" name="principal" value="'.$primary.'"><input type="hidden" name="secundario" value="'.$secondary.'"><input type="hidden" name="fingerprint" value="'.h(merge_fingerprint($plan)).'"><label>Digite CONFIRMO para unificar<input name="confirmacao" required autocomplete="off"></label><button>Confirmar unificação de demonstração</button></form><p><a href="?p=historico-unificacoes">Histórico e reversão</a></p>';
+        }catch(InvalidArgumentException $ex){echo '<p class="muted">'.h($ex->getMessage()).'</p>';}
+    }else echo '<button disabled aria-disabled="true">Unificação ainda não liberada</button>';
+    echo '</div>';
 }
