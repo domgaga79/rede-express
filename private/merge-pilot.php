@@ -15,7 +15,9 @@ function merge_pilot_post(PDO $d,array $e,array $u):never {
         $a=merge_review_id(post('principal'));$b=merge_review_id(post('secundario'));
         $fingerprint=post('fingerprint');
         if(!preg_match('/^[a-f0-9]{64}$/D',$fingerprint))throw new InvalidArgumentException('Prévia inválida.');
-        merge_apply($d,$a,$b,$actor,$fingerprint);
+        $choices=$_POST['campos']??[];
+        if(!is_array($choices))throw new InvalidArgumentException('Escolhas inválidas.');
+        merge_apply($d,$a,$b,$actor,$fingerprint,$choices);
     }elseif(post('action')==='undo'){
         $id=merge_review_id(post('merge_id'));
         if(!$id)throw new InvalidArgumentException('Operação inválida.');
