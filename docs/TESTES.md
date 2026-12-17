@@ -134,3 +134,18 @@ Resultados confirmados nos logs fornecidos pelo operador do servidor cPanel; nã
 - HTTP verificou assinaturas das tabelas operacionais de demo-segura e bacuri e preservação do controle/auditoria administrativa. Contas temporárias removidas. Testes não alteram lançamentos nem alternam habilitações; não executar em horário com usuários gravando dados, pois a verificação de integridade compara o estado antes/depois.
 - Estado ao final: bacuri CONTROLADO/SIM, demo-segura PILOTO/SIM, redeecia BLOQUEADO/NAO. Não executar automaticamente o teste RC.8.5 que exige Bacuri inicialmente desabilitada. A unificação tem controle independente.
 - Sem DDL novo. A consolidação documental e backup final não substituem o teste de restauração em ambiente descartável. Homologação visual/mobile/impressão completa, carga, auditoria independente e escrita operacional integrada em empresa real não foram concluídas.
+
+## RC.10.1 — auditoria de integridade (17/12/2026)
+
+- Regras PHP e MariaDB descartável aprovados segundo os logs do servidor; banco de teste removido.
+- `php cli/release-audit.php`: 42 verificações em cada empresa; 12/12 tabelas básicas e 5/5 integradas; nenhuma ocorrência de integridade nas três empresas. Bacuri e demo-segura sem ocorrências de revisão.
+- Rede&Cia: 81 ocorrências de cálculo de itens (46 orçamentos afetados; todos os itens históricos), 72 de área (diferença máxima de 0,001 m²), 9 de valor (máximo R$ 0,01), nenhuma medida ou preço inválido. Outros 11 apontamentos de totais de orçamento: área e bruto iguais à soma dos itens, líquido armazenado R$ 0,01 menor que o recalculado em cada caso (R$ 0,11 no conjunto).
+- As diferenças são compatíveis com precisão/arredondamento históricos, sem comprovação definitiva da regra de origem. Preservar os valores importados; não recalcular, sobrescrever ou habilitar integrações da Rede&Cia automaticamente. As ocorrências são contagens por regra, não registros únicos.
+- Auditoria e diagnóstico complementar executados em leitura; nenhuma alteração operacional relatada. Relatório local: rede-auditoria-20261217-173708.txt.
+
+## RC.10.2 — verificação do perímetro HTTP (preparada)
+
+- `php tests/release-security.php`: testes locais dos classificadores de estado HTTP, redirecionamento, cabeçalhos, CSP, cookie e catálogo de sondas.
+- `php cli/release-security.php`: configuração privada, HTTPS com certificado validado, HEAD de caminhos privados, login anônimo, cabeçalhos, atributos do cookie, rotas protegidas, POST sem CSRF e CSS público.
+- Sem autenticação, sem tentativas de senha, sem seguir redirecionamentos e sem exibir corpo de resposta ou cookies. O aplicativo pode criar sessões anônimas normalmente. O CLI não escreve dados operacionais e não altera permissões.
+- HTTP 403/404 em caminhos privados é o resultado esperado. Outros estados são pendências a investigar, não prova por si só de vazamento. O teste é específico da instalação rede.bacuridigital.com, precisa da extensão curl e não substitui auditoria independente, testes autenticados, restauração de backup ou carga. Homologação no cPanel pendente.
