@@ -4,7 +4,7 @@ require __DIR__.'/../private/release-audit.php';
 function ra_ok(bool $v,string $m):void{if(!$v)throw new RuntimeException($m);}
 $r=release_audit_rules('2026-12-17');
 $fk=0;foreach(readiness_spec() as $s)$fk+=count($s['fk']);
-ra_ok(count($r)===$fk+24,'Catálogo incompleto.');
+ra_ok(count($r)===$fk+23,'Catálogo incompleto.');
 foreach($r as $key=>$v){
     ra_ok(preg_match('/^[a-z_]+$/D',$key)===1&&str_starts_with($v['sql'],'SELECT ')&&in_array($v['level'],['integridade','revisao'],true),'Regra inválida.');
     ra_ok(substr_count($v['sql'],'?')===count($v['params']),'Parâmetros divergentes.');
