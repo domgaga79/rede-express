@@ -56,7 +56,7 @@ function prepare_integration_company(PDO $db,string $slug):array{
     if(!readiness_identity($e)||$e['slug']!==$slug||$e['db_name']===config()['database'])throw new InvalidArgumentException('Identidade da empresa não homologada.');
     if((int)one($db,'SELECT COUNT(*) AS n FROM empresas WHERE db_name=?',[$e['db_name']])['n']!==1)throw new InvalidArgumentException('Banco compartilhado ou divergente.');
     // A demonstração não precisa desta preparação e permanece fora do caminho de escrita RC8.4.
-    if(integration_scope($e))throw new InvalidArgumentException('Use o procedimento piloto já homologado para a demonstração.');
+    if($e['slug']==='demo-segura')throw new InvalidArgumentException('Use o procedimento piloto já homologado para a demonstração.');
     $state=one($db,'SELECT * FROM empresa_integracoes WHERE empresa_id=?',[$e['id']]);
     if($state!==null&&((int)$state['habilitada']!==0||$state['slug']!==$e['slug']||$state['db_name']!==$e['db_name']))throw new InvalidArgumentException('Estado central divergente ou habilitado.');
     return $e;
