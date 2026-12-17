@@ -1,5 +1,10 @@
 # Histórico
 
+## 1.0.0-rc.3 — 2026-12-16
+- Limitação adicional de autenticação por IP (40 solicitações em 15 minutos), mantendo o limite de 8 por IP/e-mail; IP contabiliza também logins bem-sucedidos.
+- Sessões autenticadas expiram após 30 minutos de inatividade ou 12 horas de duração; sessões anteriores exigem novo login. Logout remove o cookie. Sessões somente por cookies.
+- Testes sintéticos de regras de autenticação. Sem alteração de schema. Homologação autenticada e concorrência em MariaDB pendentes; backups automáticos ainda não implementados.
+
 ## 1.0.0-rc.2 — 2026-12-16
 - Importação legada: fallback do preço geral, bloqueio de valores zerados indevidamente, divergências financeiras superiores a R$ 10 e divergências de área acima da tolerância. Registros discrepantes exigem revisão manual; não há conversão automática de unidades.
 - Prompts no STDERR para preservar o CSV; testes sintéticos de regressão e validação compartilhada.
