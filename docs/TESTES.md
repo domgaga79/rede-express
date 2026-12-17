@@ -149,3 +149,16 @@ Resultados confirmados nos logs fornecidos pelo operador do servidor cPanel; nã
 - `php cli/release-security.php`: configuração privada, HTTPS com certificado validado, HEAD de caminhos privados, login anônimo, cabeçalhos, atributos do cookie, rotas protegidas, POST sem CSRF e CSS público.
 - Sem autenticação, sem tentativas de senha, sem seguir redirecionamentos e sem exibir corpo de resposta ou cookies. O aplicativo pode criar sessões anônimas normalmente. O CLI não escreve dados operacionais e não altera permissões.
 - HTTP 403/404 em caminhos privados é o resultado esperado. Outros estados são pendências a investigar, não prova por si só de vazamento. O teste é específico da instalação rede.bacuridigital.com, precisa da extensão curl e não substitui auditoria independente, testes autenticados, restauração de backup ou carga. Homologação no cPanel pendente.
+
+### Resultado RC.10.2 (17/12/2026)
+
+- Lint e testes de regras aprovados no cPanel; 27 verificações HTTP/locais executadas, zero pendências.
+- Onze caminhos privados retornaram 403/404, cinco rotas protegidas redirecionaram para login (303), POST sem CSRF retornou 403, CSS retornou 200 com tipo esperado. Cabeçalhos, CSP e atributos do cookie aprovados. Sem tentativas de login.
+
+## RC.10.3 — verificação e restauração isolada (preparada)
+
+- `php tests/release-restore.php` valida manifesto fechado, nomes, hashes e escopo das permissões.
+- `php cli/release-restore.php verify BACKUP_ID` confere acesso privado, SHA-256 da configuração e dos quatro dumps, integridade gzip e bloqueio concorrente da rotina de backup. Não executa a configuração do backup nem importa dados.
+- O ensaio `php cli/release-restore.php demo BACKUP_ID --confirm=bacuridi_rede_restoretest` recebe por stdin a senha de um usuário descartável exclusivamente dedicado a esse banco de teste e exige banco vazio não cadastrado, origem demo-segura com identidade exata e ausência de privilégios extras. Nenhum banco cadastrado é destino.
+- Executar em janela ociosa com backup recente. Compara a estrutura (SHOW CREATE TABLE), contagens e hash de todas as linhas, ordenadas pela chave primária, entre a demonstração atual e a restauração. Também compara a origem antes/depois. Não imprime linhas, hashes de dados ou senhas. Se a origem mudou desde o backup, a comparação pode falhar mesmo com dump recuperável. Em falha após início da importação, recriar exclusivamente o destino descartável antes de repetir.
+- Verificar todos os dumps não equivale a restaurá-los: somente demo-segura é importada neste ensaio. Não testa recuperação integral do central, da chave ou dos bancos reais, nem a aplicação em um ambiente restaurado. Remover banco e usuário descartáveis após aprovação; nenhuma habilitação modificada pela rotina.
