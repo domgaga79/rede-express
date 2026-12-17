@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-function consumption_company(?array $e):bool{
-    return $e!==null&&($e['slug']??null)==='demo-segura'&&($e['db_name']??null)==='bacuridi_rede_demo_b';
-}
+require_once __DIR__.'/integration-control.php';
+// Proteções manuais permanecem ativas inclusive quando a funcionalidade é desabilitada.
+function consumption_company(?array $e):bool{return integration_identity($e);}
 function consumption_quantity(mixed $v):string{
     if(!is_string($v)||!preg_match('/^(?:0|[1-9][0-9]{0,6})(?:[.,][0-9]{1,3})?$/D',$v))throw new InvalidArgumentException('Quantidade inválida: use até três casas decimais.');
     $p=explode('.',str_replace(',','.',$v),2);
