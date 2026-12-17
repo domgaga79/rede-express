@@ -4,7 +4,7 @@ require __DIR__.'/../private/listings.php';
 require __DIR__.'/../private/schedule-pilot.php';
 function sched_check(bool $v):void{if(!$v)throw new RuntimeException('Falha na validação de agendamento.');}
 function sched_reject(callable $f):void{try{$f();throw new LogicException('Entrada inválida aceita.');}catch(InvalidArgumentException){}}
-$e=['id'=>2,'slug'=>'demo-segura','db_name'=>'bacuridi_rede_demo_b'];$u=['empresa_id'=>2,'perfil'=>'gestor'];
+$e=['id'=>2,'slug'=>'demo-segura','db_name'=>'bacuridi_rede_demo_b','ativo'=>1,'integracoes_enabled'=>true];$u=['empresa_id'=>2,'perfil'=>'gestor'];
 sched_check(schedule_pilot($e,$u));
 sched_check(!schedule_pilot($e,array_replace($u,['perfil'=>'operador'])));
 sched_check(!schedule_pilot($e,array_replace($u,['empresa_id'=>3])));
