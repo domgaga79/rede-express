@@ -11,6 +11,7 @@ require __DIR__.'/../private/consumption-pilot.php';
 require __DIR__.'/../private/receivable-pilot.php';
 require __DIR__.'/../private/service-cost-report.php';
 require __DIR__.'/../private/service-flow.php';
+require_once __DIR__.'/../private/service-tracking.php';
 function fi_ok(bool $v,string $msg):void{if(!$v)throw new RuntimeException($msg);}
 function fi_deny(callable $f):void{try{$f();throw new LogicException('Operação inválida aceita.');}catch(InvalidArgumentException){}}
 try{
