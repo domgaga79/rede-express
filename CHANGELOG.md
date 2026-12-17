@@ -1,5 +1,13 @@
 # Histórico
 
+## 1.0.0-rc.9 — 2026-12-17
+- RC.9.1: central de pendências por serviço (nove categorias, busca literal, escopo aprovado/concluído, prioridade e paginação).
+- RC.9.2: alertas operacionais no dashboard com totais de atrasos, revisões e etapas pendentes e atalhos filtrados.
+- RC.9.3: indicadores de acompanhamento por orçamento elegível no fluxo por serviço, período, denominador comum e etapas independentes.
+- RC.9.4: CSV UTF-8 com BOM, filtros, todas as páginas, ordenação, proteção contra fórmulas, cache desabilitado e cabeçalho para resultado vazio.
+- Testes de regras, MariaDB descartável (RC.9.1, 9.3 e 9.4) e HTTP das quatro etapas confirmados pelo operador. Contas temporárias removidas, bancos de teste excluídos, registros operacionais de demo-segura e bacuri e auditoria administrativa preservados.
+- Somente leitura, sem migração de schema ou alteração de permissões. Bacuri e demonstração habilitadas, Rede&Cia fora do escopo. Não houve homologação operacional de escrita integrada em empresa real. Auditoria independente, carga, restauração integral e validação visual/mobile/impressão continuam pendentes.
+
 ## 1.0.0-rc.8 — 2026-12-17
 - RC.8.1: controle central explícito por empresa, bloqueio padrão, auditoria e desativação imediata dos fluxos sem remover proteções.
 - RC.8.2: administração visual com confirmação por slug e senha, proteção contra estado divergente e histórico; ajustes da tabela de orçamentos, data de cadastro original, área e moeda sem quebra, status separado de ações.
