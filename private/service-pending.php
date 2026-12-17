@@ -1,0 +1,107 @@
+<?php
+declare(strict_types=1);
+
+// Cada linha representa uma categoria de pendência de um orçamento, não um lançamento.
+function pending_categories():array{
+    return [
+        'agenda_atrasada'=>['Instalação atrasada','Atenção'],
+        'receita_vencida'=>['Recebimento vencido','Atenção'],
+        'estoque_revisar'=>['Revisar estoque / custo','Revisão'],
+        'receita_manual'=>['Revisar receitas manuais','Revisão'],
+        'garantia_manual'=>['Revisar garantias manuais','Revisão'],
+        'agenda_faltante'=>['Sem instalação ativa','Pendente'],
+        'consumo_faltante'=>['Consumo não registrado','Pendente'],
+        'receita_faltante'=>['Sem recebíveis','Pendente'],
+        'garantia_faltante'=>['Garantia não emitida','Pendente']
+    ];
+}
+function pending_filter(array $g):array{
+    $kind=$g['tipo']??'';
+    if(!is_string($kind)||($kind!==''&&!isset(pending_categories()[$kind])))throw new InvalidArgumentException('Categoria de pendência inválida.');
+    return ['tipo'=>$kind,'q'=>list_text($g['q']??null)];
+}
+function pending_source(string $today,array $filter):array{
+    if($today===''||list_date($today)!==$today)throw new InvalidArgumentException('Data de referência inválida.');
+    $sql=<<<'SQL'
+SELECT o.id,o.titulo,o.status,c.nome AS cliente,p.tipo,p.n,p.prioridade
+FROM (
+ SELECT i.orcamento_id,'agenda_atrasada' AS tipo,COUNT(*) AS n,1 AS prioridade
+ FROM instalacoes i WHERE i.status NOT IN ('Cancelada','Concluída') AND i.data<? GROUP BY i.orcamento_id
+ UNION ALL
+ SELECT f.orcamento_id,'receita_vencida',COUNT(*),1 FROM financeiro f
+ WHERE f.orcamento_id IS NOT NULL AND f.tipo='Receita' AND f.pago_em IS NULL AND f.vencimento<? GROUP BY f.orcamento_id
+ UNION ALL
+ SELECT i.orcamento_id,'estoque_revisar',COUNT(*),2 FROM instalacoes i
+ LEFT JOIN instalacao_consumos b ON b.instalacao_id=i.id
+ WHERE i.status<>'Cancelada' AND (
+ EXISTS (SELECT 1 FROM estoque_movimentacoes m LEFT JOIN instalacao_consumo_itens x ON x.movimento_id=m.id WHERE m.instalacao_id=i.id AND x.id IS NULL)
+ OR EXISTS (SELECT 1 FROM instalacao_consumo_itens x JOIN estoque_movimentacoes m ON m.id=x.movimento_id WHERE x.consumo_id=b.id AND (x.custo_unitario IS NULL OR x.custo_unitario<=0 OR m.instalacao_id IS NULL OR m.instalacao_id<>i.id OR m.material_id<>x.material_id OR m.tipo<>'Saída' OR m.quantidade<>x.quantidade OR m.data>?))
+ OR (b.id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM instalacao_consumo_itens x WHERE x.consumo_id=b.id))
+ ) GROUP BY i.orcamento_id
+ UNION ALL
+ SELECT o.id,'receita_manual',1,2 FROM orcamentos o
+ WHERE NOT EXISTS (SELECT 1 FROM orcamento_recebiveis b WHERE b.orcamento_id=o.id)
+ AND EXISTS (SELECT 1 FROM financeiro f WHERE f.orcamento_id=o.id AND f.tipo='Receita')
+ UNION ALL
+ SELECT i.orcamento_id,'garantia_manual',COUNT(*),2 FROM instalacoes i
+ LEFT JOIN instalacao_garantias b ON b.instalacao_id=i.id
+ WHERE i.status<>'Cancelada' AND EXISTS (SELECT 1 FROM garantias g WHERE g.instalacao_id=i.id AND (b.id IS NULL OR g.id<>b.garantia_id)) GROUP BY i.orcamento_id
+ UNION ALL
+ SELECT o.id,'agenda_faltante',1,3 FROM orcamentos o
+ WHERE NOT EXISTS (SELECT 1 FROM instalacoes i WHERE i.orcamento_id=o.id AND i.status<>'Cancelada')
+ UNION ALL
+ SELECT i.orcamento_id,'consumo_faltante',COUNT(*),3 FROM instalacoes i
+ WHERE i.status='Concluída' AND i.data<=?
+ AND NOT EXISTS (SELECT 1 FROM instalacao_consumos b WHERE b.instalacao_id=i.id)
+ AND NOT EXISTS (SELECT 1 FROM estoque_movimentacoes m WHERE m.instalacao_id=i.id)
+ GROUP BY i.orcamento_id
+ UNION ALL
+ SELECT o.id,'receita_faltante',1,3 FROM orcamentos o
+ WHERE NOT EXISTS (SELECT 1 FROM orcamento_recebiveis b WHERE b.orcamento_id=o.id)
+ AND NOT EXISTS (SELECT 1 FROM financeiro f WHERE f.orcamento_id=o.id AND f.tipo='Receita')
+ UNION ALL
+ SELECT i.orcamento_id,'garantia_faltante',COUNT(*),3 FROM instalacoes i
+ WHERE i.status='Concluída' AND i.data<=?
+ AND NOT EXISTS (SELECT 1 FROM garantias g WHERE g.instalacao_id=i.id)
+ AND NOT EXISTS (SELECT 1 FROM instalacao_garantias b WHERE b.instalacao_id=i.id)
+ GROUP BY i.orcamento_id
+) p JOIN orcamentos o ON o.id=p.orcamento_id JOIN clientes c ON c.id=o.cliente_id
+WHERE o.status IN ('Aprovado','Concluído')
+SQL;
+    $params=array_fill(0,5,$today);
+    if($filter['q']!==''){
+        $sql.=" AND (o.titulo LIKE ? ESCAPE '!' OR c.nome LIKE ? ESCAPE '!' OR CAST(o.id AS CHAR) LIKE ? ESCAPE '!')";
+        $params=array_merge($params,array_fill(0,3,list_like(ltrim($filter['q'],'#'))));
+    }
+    return ['sql'=>$sql,'params'=>$params];
+}
+function pending_load(PDO $d,array $g,string $today):array{
+    $f=pending_filter($g);$s=pending_source($today,$f);
+    $summary=array_fill_keys(array_keys(pending_categories()),0);
+    foreach(rows($d,'SELECT tipo,COUNT(*) AS n FROM ('.$s['sql'].') pend GROUP BY tipo',$s['params']) as $r)
+        $summary[$r['tipo']]=(int)$r['n'];
+    $total=$f['tipo']===''?array_sum($summary):$summary[$f['tipo']];
+    $p=list_paging($total,$g['pg']??1,25);
+    $sql='SELECT * FROM ('.$s['sql'].') pend';$params=$s['params'];
+    if($f['tipo']!==''){$sql.=' WHERE tipo=?';$params[]=$f['tipo'];}
+    $items=rows($d,$sql.' ORDER BY prioridade,id DESC,tipo LIMIT '.$p['size'].' OFFSET '.$p['offset'],$params);
+    return ['summary'=>$summary,'rows'=>$items,'paging'=>$p,'state'=>['p'=>'pendencias-servico','q'=>$f['q'],'tipo'=>$f['tipo']]];
+}
+function pending_page(PDO $d,array $g):void{
+    try{$r=pending_load($d,$g,date('Y-m-d'));}catch(InvalidArgumentException $ex){notice($ex->getMessage(),true);return;}
+    $f=$r['state'];$categories=pending_categories();$s=$r['summary'];
+    echo '<div class="panel"><h2>Pendências operacionais</h2><p class="muted">Orçamentos aprovados ou concluídos. Cada categoria conta uma vez por orçamento; o número de registros envolvidos aparece na tabela. Não são gerados lançamentos automaticamente.</p><form method="get" class="list-controls"><input type="hidden" name="p" value="pendencias-servico"><label>Pesquisar<input type="search" name="q" maxlength="150" value="'.h($f['q']).'" placeholder="Orçamento ou cliente"></label><label>Categoria<select name="tipo"><option value="">Todas</option>';
+    foreach($categories as $k=>$data)echo '<option value="'.h($k).'"'.($f['tipo']===$k?' selected':'').'>'.h($data[0]).'</option>';
+    echo '</select></label><div class="actions"><button>Filtrar</button><a class="btn secondary" href="?p=pendencias-servico">Limpar</a></div></form></div><div class="grid report-metrics">';
+    metric('Pendências identificadas',(string)array_sum($s),'Categorias por orçamento');
+    metric('Requerem atenção',(string)($s['agenda_atrasada']+$s['receita_vencida']),'Instalações e receitas em atraso');
+    metric('Revisão de registros',(string)($s['estoque_revisar']+$s['receita_manual']+$s['garantia_manual']),'Movimentações e registros manuais');
+    echo '</div><div class="panel"><h2>Ocorrências por categoria</h2><div class="actions">';
+    foreach($categories as $k=>$data)echo '<a class="btn'.($f['tipo']===$k?'':' secondary').'" href="'.list_url(array_replace($f,['tipo'=>$k])).'">'.h($data[0]).' · '.$s[$k].'</a>';
+    echo '</div></div><div class="panel"><div class="table"><table><thead><tr><th>Serviço</th><th>Cliente</th><th>Pendência</th><th>Registros</th><th>Ação</th></tr></thead><tbody>';
+    foreach($r['rows'] as $i){$id=(int)$i['id'];$cat=$categories[$i['tipo']];$color=(int)$i['prioridade']===1?'4':((int)$i['prioridade']===2?'2':'1');
+        echo '<tr><td><a href="?p=fluxo-servico&amp;id='.$id.'">#'.$id.' · '.h($i['titulo']).'</a><br><small>'.h($i['status']).'</small></td><td>'.h($i['cliente']).'</td><td>'.h($cat[0]).'<br><span class="tag status-'.$color.'">'.h($cat[1]).'</span></td><td>'.(int)$i['n'].'</td><td><a href="?p=fluxo-servico&amp;id='.$id.'">Ver serviço</a></td></tr>';
+    }
+    echo '</tbody></table></div>';if(!$r['rows'])echo '<p class="muted">Nenhuma pendência encontrada para os filtros selecionados.</p>';
+    list_nav($r);echo '</div>';
+}
