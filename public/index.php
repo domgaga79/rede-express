@@ -12,7 +12,7 @@ $modules=require __DIR__.'/../private/modules.php';
 header('X-Content-Type-Options: nosniff');header('X-Frame-Options: DENY');header('Referrer-Policy: same-origin');header('Cache-Control: no-store');
 header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
 function brand():void{echo '<a class="brand" href="?p=dashboard"><img src="assets/brand.svg" alt=""><span>Rede Express<small>GESTÃO DE REDES DE PROTEÇÃO</small></span></a>';}
-function head(string $title):void{echo '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'.h($title).' · Rede Express</title><link rel="icon" href="assets/brand.svg"><link rel="stylesheet" href="assets/app.css?v=100rc5"><link rel="stylesheet" href="assets/crm-019.css?v=100rc5"><script defer src="assets/app.js?v=100rc5"></script></head><body>';}
+function head(string $title):void{echo '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'.h($title).' · Rede Express</title><link rel="icon" href="assets/brand.svg"><link rel="stylesheet" href="assets/app.css?v=100rc51f1"><link rel="stylesheet" href="assets/crm-019.css?v=100rc5"><script defer src="assets/app.js?v=100rc5"></script></head><body>';}
 function endpage():void{echo '</body></html>';}
 function redirect(string $p):never{header('Location: ?p='.$p, true,303);exit;}
 function csrf():string{return '<input type="hidden" name="csrf" value="'.h($_SESSION['csrf']).'">';}
