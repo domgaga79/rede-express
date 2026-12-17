@@ -44,3 +44,6 @@ O teste isolado `tests/merge-mariadb.php` foi aprovado em MariaDB pelo operador;
 
 ### Trava cooperativa de escrita
 Execute `php tests/tenant-write-lock.php` em horário ocioso: duas conexões ao banco demo-segura, sem alterações de dados. Valida exclusão mútua e liberação. POSTs autenticados de empresas passam a adquirir a trava; scripts CLI e SQL direto ainda não participam. A interface de revisão segue somente leitura; não habilitar unificação até integrar os escritores restantes e testar conflitos entre requisições HTTP. VERSION permanece RC.5.
+
+### Piloto RC.5.1 — confirmação e reversão
+Instalar client-merge.php, merge-pilot.php, merge-review.php e index.php. A execução exige gestor, slug demo-segura, tabela cliente_unificacoes e marcador privado merge-pilot.enabled. Criar tabela exclusivamente na demo sob trava cooperativa; manter scripts CLI de escrita e SQL direto parados durante o piloto. Testar com dois clientes fictícios novos, cada um com imóvel e orçamento; confirmar, conferir totais e reverter imediatamente. Testar também POST sem confirmação, operador, mudança de dados após prévia e acesso por outra empresa. Remover marcador ao concluir. Não habilita empresas reais. VERSION permanece RC.5 até homologação final.
