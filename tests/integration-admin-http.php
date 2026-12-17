@@ -45,6 +45,8 @@ try{
     }
     [$admin,$ac]=$acc['super'];[$g,$gc]=$acc['gestor'];[$op,$oc]=$acc['operador'];[$ot,$tc]=$acc['outro'];
     $route='p=integracoes-admin&id='.(int)$demo['id'];
+    $blocked=one($db,'SELECT * FROM empresas WHERE slug=?',['redeecia']);if(!$blocked||$blocked['db_name']!=='bacuridi_rede_cliente01')throw new RuntimeException('Identidade Rede&Cia divergente.');
+    $beforeBlocked=one($db,'SELECT * FROM empresa_integracoes WHERE empresa_id=?',[$blocked['id']]);
     $beforeOther=one($db,'SELECT * FROM empresa_integracoes WHERE empresa_id=?',[$other['id']]);
     $events=fn()=>(int)one($db,'SELECT COUNT(*) AS n FROM empresa_integracoes_auditoria WHERE operador=?',[$actor])['n'];
     $anon=ia_session();$sessions[]=[$anon,null];[$s]=ia_req($anon,$route);ia_check($s===303,'rota anônima bloqueada');
@@ -60,8 +62,8 @@ try{
     [$s]=ia_req($admin,$route,array_replace($p,['csrf'=>'invalido']));ia_check($s===403,'POST sem CSRF bloqueado');
     [$s,$body]=ia_req($admin,$route,array_replace($p,['confirmacao'=>'bacuri']));ia_check($s===200&&str_contains($body,'Digite o identificador da empresa para confirmar.'),'confirmação incorreta rejeitada');
     [$s,$body]=ia_req($admin,$route,array_replace($p,['senha_atual'=>'errada']));ia_check($s===200&&str_contains($body,'Senha administrativa inválida.'),'senha incorreta rejeitada');
-    [$s,$body]=ia_req($admin,'p=integracoes-admin&id='.(int)$other['id'],array_replace($p,['confirmacao'=>'bacuri']));
-    ia_check(in_array($s,[200,404],true)&&str_contains($body,'Somente a demonstração homologada pode ser alterada.')&&one($db,'SELECT * FROM empresa_integracoes WHERE empresa_id=?',[$other['id']])===$beforeOther,'alteração de outra empresa bloqueada');
+    [$s,$body]=ia_req($admin,'p=integracoes-admin&id='.(int)$blocked['id'],array_replace($p,['confirmacao'=>'redeecia']));
+    ia_check(in_array($s,[200,404],true)&&str_contains($body,'Empresa fora do escopo de liberação controlada.')&&one($db,'SELECT * FROM empresa_integracoes WHERE empresa_id=?',[$blocked['id']])===$beforeBlocked,'alteração de outra empresa bloqueada');
     ia_check($events()===0&&integration_policy($demo,integration_control_state($db,$demo)),'tentativas inválidas não alteraram estado nem auditoria');
     $restore=true;[$s]=ia_req($admin,$route,$p);$restore=!integration_policy($demo,integration_control_state($db,$demo));
     ia_check($s===303&&$restore&&$events()===1,'desativação pela interface auditada');
