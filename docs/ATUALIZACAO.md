@@ -28,3 +28,13 @@ O piloto usa slug demo-segura, banco bacuridi_rede_demo_b e perfil gestor, verif
 Arquivos privados e backups: restringir permissões (0600 para arquivos privados, conforme ambiente). Arquivos estáticos de public/assets acessados diretamente pelo Apache: 0644 e diretórios acessíveis; não instalar CSS/JS/imagens com 0600. PHP executado pelo usuário do site pode permanecer em 0600 conforme a configuração homologada. Após alteração de CSS, atualizar cache e conferir HTTP 200 e Content-Type text/css. Não tornar configuração ou dumps legíveis publicamente.
 
 Executar lint, testes de regras e regressão; para integração utilizar somente bancos descartáveis e os testes HTTP de demonstração em janela ociosa, conforme TESTES.md. Não reproduzir testes destrutivos em empresas reais. A consolidação documental não ativa nenhum piloto em produção. Realizar backup final com `php cli/backup.php` e conferir a saída, armazenamento restrito e manifesto. A restauração deve ser validada em ambiente descartável.
+
+## RC.8 — controle por empresa e preparação estrutural
+
+Atualizar os arquivos RC.8 em conjunto conforme a versão homologada, preservando config.php, chaves, contas e bancos. O painel administrativo Integrações exige superadministrador; a prontidão é somente leitura e não habilita empresas.
+
+- Preparar controle central uma única vez com `php cli/integration-admin.php prepare` quando não existir; não é necessário no servidor homologado.
+- Diagnóstico: `php cli/integration-readiness.php`. Plano de DDL: `php cli/integration-prepare.php plan SLUG`. Aplicação somente após backup fresco verificado, confirmação explícita e janela de manutenção; DDL não é transacional e pode ser retomado. No servidor homologado, as cinco tabelas já foram preparadas nas três empresas; não repetir sem necessidade.
+- Status: `php cli/integration-admin.php status`; histórico: `php cli/integration-admin.php history`. Habilitar e desabilitar Bacuri somente por decisão explícita de superadministrador, via interface ou CLI com confirmação; a Rede&Cia continua fora do escopo de liberação. Não ampliar a lista por edição manual do código.
+- O teste `php tests/integration-release-http.php` exige Bacuri desabilitada e demonstração habilitada; ativa Bacuri temporariamente e retorna ao estado desabilitado, preservando auditoria. Executar apenas em janela ociosa. Testes MariaDB exigem bancos descartáveis não cadastrados.
+- O backup e a consolidação do VERSION não habilitam nenhuma empresa. Estender o escopo ou liberar fluxo real exige avaliação separada. Validar restauração em ambiente descartável.
