@@ -38,3 +38,6 @@ RC.3 teve lint, testes de regras e atributos de cookie confirmados pelo operador
 
 ## RC.5
 RC.4 teve lint, testes de regras e disponibilidade HTTP confirmados pelo operador. RC.5: executar `php tests/quality.php` e os testes anteriores; validar painel com gestor, ausência de acesso por operador, paginação e isolamento de empresas em sessão autenticada. O diagnóstico é heurístico e limitado a 2.000 clientes; não altera registros. A unificação transacional e a reversão ficam para uma etapa posterior.
+
+## RC.5.1 — prévia de unificação
+O teste isolado `tests/merge-mariadb.php` foi aprovado em MariaDB pelo operador; banco descartável removido. A rota `?p=revisar-unificacao&a=ID&b=ID` é somente leitura e restrita ao gestor. Execute `php tests/merge-review.php`; homologue seleção do principal, pares inválidos, acesso por operador e isolamento entre empresas. A execução da unificação e da reversão não está disponível na interface. Não executar o núcleo em produção sem janela de manutenção e controle dos escritores concorrentes. VERSION permanece RC.5 até conclusão.
