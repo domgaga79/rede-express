@@ -22,3 +22,9 @@ As imagens foram obtidas renderizando HTML/CSS produzido pela aplicação com da
 - OpenSSL AES-GCM: ida e volta e rejeição de adulteração: OK.
 - Produção: registros demonstrativos e instalação dos patches confirmados pelo operador; CRM 0.1.9 aprovado visualmente no desktop.
 - Integração MariaDB da versão consolidada, testes mobile, isolamento autenticado e auditoria de segurança: pendentes. Não é uma certificação de segurança.
+
+## 1.0.0-rc.2
+- Operador confirmou HTTP 200, lint do importador anterior à refatoração, conexões a bancos distintos, migração e auditoria financeira por tolerância, e integridade gzip do backup pós-migração. Não equivale a teste de restauração nem a teste de autorização entre sessões.
+- Executar `php tests/calc.php` e `php tests/legacy-validation.php` na versão RC.2.
+- Homologar importação com dados sintéticos em banco descartável, incluindo repetição sem duplicação, falhas de gravação e revisão manual de discrepâncias. Importação não é atômica por registro de ponta a ponta; conferir clientes/imóveis órfãos em caso de falha.
+- Testar login gestor/operador, CSRF, sessão, tentativa de acesso a ID de outra empresa, orçamento, proposta, CRM, botão Editar e mobile. Não executar testes destrutivos sobre dados reais.
