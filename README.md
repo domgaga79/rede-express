@@ -1,5 +1,5 @@
 # Rede Express — Gestão de redes de proteção
-**Bacuri Digital | versão 1.0.0-rc.5.1 (homologada na demonstração)**
+**Bacuri Digital | versão 1.0.0-rc.6 (homologação funcional e HTTP confirmada)**
 
 Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependências Composer. Reimplementação do fluxo de orçamento do sistema Rede & Cia com arquitetura SaaS. Não sobrescreve o legado.
 
@@ -8,6 +8,7 @@ Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependênc
 - Banco central com usuários e cadastro de empresas, mais um banco operacional exclusivo por empresa e credenciais cifradas. Cada requisição operacional resolve o banco pela sessão e cadastro central; não pelo ID informado na URL.
 - Clientes, imóveis, orçamentos com até 300 ambientes, cálculo por item, desconto à vista, parcelamento sem desconto, duplicação, CSV, proposta imprimível (salvar em PDF pelo navegador), link WhatsApp com mensagem.
 - CRM por situação com pesquisa, totais, cinco oportunidades iniciais por etapa e expansão individual, agenda, equipes, materiais, movimentações de estoque e saldos, financeiro com contas e pagamentos registrados manualmente, garantias, auditoria básica.
+- Inteligência comercial, financeira, operacional e de estoque; central gerencial com 36 indicadores, filtros, CSV UTF-8 protegido contra fórmulas e impressão/PDF pelo navegador. Relatórios exclusivos do gestor, por empresa.
 - Personalização da marca, preço padrão e informações comerciais da empresa, usuários gestor/operador, mudança de senha.
 - Landing page animada e identidade visual próprias. Galeria com captura real do CRM em produção e imagens históricas renderizadas localmente.
 
@@ -15,10 +16,10 @@ Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependênc
 Leia [docs/INSTALACAO-CPANEL.md](docs/INSTALACAO-CPANEL.md). O diretório público deve ser exclusivamente `public/`. Nunca exponha `private/`, `cli/`, arquivos SQL ou o config com credenciais. O ZIP não inclui dados reais, senhas originais ou configuração de produção.
 
 ## Desenvolvimento
-`php tests/calc.php` verifica as regras principais de cálculo. `php tests/legacy-validation.php` cobre o fallback de preço e a rejeição de divergências financeiras e de área com dados sintéticos. Execute ambos antes do deploy. Os testes HTTP locais foram executados em uma cópia com adaptador SQLite de teste (arquivo tests/sqlite-adapter.php), pois o ambiente local não disponibilizava PDO MySQL. O adaptador não é carregado pelo produto. O deploy MariaDB foi confirmado pelo operador; a homologação autenticada e mobile permanece pendente conforme o checklist. O JavaScript e a responsividade em navegador não foram testados de ponta a ponta porque a navegação Chromium local estava bloqueada pela política do ambiente. As telas PNG foram renderizadas a partir do HTML/CSS retornado pelo PHP com dados fictícios, com ajustes de layout para o renderizador e sem execução de JS.
+`php tests/calc.php` verifica as regras principais de cálculo. `php tests/legacy-validation.php` cobre o fallback de preço e a rejeição de divergências financeiras e de área com dados sintéticos. Execute ambos antes do deploy. Os testes HTTP locais foram executados em uma cópia com adaptador SQLite de teste (arquivo tests/sqlite-adapter.php), pois o ambiente local não disponibilizava PDO MySQL. O adaptador não é carregado pelo produto. O deploy MariaDB e a homologação HTTP de unificação na demonstração e dos relatórios RC.6 foram confirmados pelo operador em 17/12/2026; a homologação visual completa, mobile e de impressão permanece pendente conforme o checklist. O JavaScript e a responsividade em navegador não foram testados de ponta a ponta porque a navegação Chromium local estava bloqueada pela política do ambiente. As telas PNG foram renderizadas a partir do HTML/CSS retornado pelo PHP com dados fictícios, com ajustes de layout para o renderizador e sem execução de JS.
 
 ## Escopo e limites
-MVP implantado, ainda não homologado integralmente. Cobrança manual (sem gateway, fatura ou suspensão automática por vencimento), CRM de orçamentos (sem leads externos), PDF pelo navegador (sem arquivo PDF gerado no servidor), WhatsApp por link (sem API), estoque e financeiro básicos (sem NF-e, conciliação, travamento de saldo negativo, apuração contábil por serviço, integração bancária, relatórios avançados ou custos automáticos de instalação), auditoria parcial. Não há upload de anexos, recuperação por e-mail, MFA ou gestão granular de permissões. O operador acessa os módulos operacionais, inclusive financeiro, e o gestor também configura usuários e marca. Sem exclusão de registros na interface. A migração precisa de revisão de divergências de valores, registros inválidos e dados duplicados. Não importa senhas legadas, logs ou arquivos anexos; usuários novos devem ser cadastrados.
+MVP implantado, ainda não homologado integralmente. Cobrança manual (sem gateway, fatura ou suspensão automática por vencimento), CRM de orçamentos (sem leads externos), PDF pelo navegador (sem arquivo PDF gerado no servidor), WhatsApp por link (sem API), estoque e financeiro básicos (sem NF-e, conciliação, travamento de saldo negativo, apuração contábil por serviço, integração bancária, custeio contábil histórico ou custos automáticos de instalação), auditoria parcial. Não há upload de anexos, recuperação por e-mail, MFA ou gestão granular de permissões. O operador acessa os módulos operacionais, inclusive financeiro, e o gestor também configura usuários e marca. Sem exclusão de registros na interface. A migração precisa de revisão de divergências de valores, registros inválidos e dados duplicados. Não importa senhas legadas, logs ou arquivos anexos; usuários novos devem ser cadastrados.
 
 ## Licenciamento
 Código destinado à Bacuri Digital. Não publicar em repositório público sem decisão do proprietário. Não inclui arquivos de terceiros do sistema antigo.
@@ -36,7 +37,7 @@ As outras imagens da pasta `docs/screenshots` são registros históricos da vers
 Consulte [CHANGELOG.md](CHANGELOG.md) e [docs/ATUALIZACAO.md](docs/ATUALIZACAO.md).
 
 ### Segurança da RC.3
-Limites de login por IP/e-mail e por IP, expiração por inatividade (30 minutos) e duração máxima (12 horas), remoção do cookie ao sair. Sessões anteriores exigem novo login. Execute `php tests/auth-security.php`. A validação HTTP autenticada e a concorrência em MariaDB permanecem pendentes.
+Limites de login por IP/e-mail e por IP, expiração por inatividade (30 minutos) e duração máxima (12 horas), remoção do cookie ao sair. Sessões anteriores exigem novo login. Execute `php tests/auth-security.php`. A validação HTTP autenticada e concorrência da unificação passaram na demonstração na RC.5.1; os relatórios RC.6 passaram na homologação HTTP. Esses testes não cobrem todas as operações nem substituem auditoria independente.
 
 ### Produtividade RC.4
 Clientes, imóveis e orçamentos com pesquisa no banco, paginação de 25/50/100 linhas e ordenação. Orçamentos com filtros de situação e período; CSV continua exportando todos os registros. Histórico por cliente com imóveis e orçamentos. Valores orçados não são receitas. Rotina opcional `php cli/backup.php` para backups locais; configure cron após teste. Importador utiliza identificação do imóvel quando o cliente histórico não foi informado, sem unificar tais clientes automaticamente.
@@ -46,3 +47,12 @@ Painel de revisão exclusivo do gestor: normalização, sugestões de duplicidad
 
 ### Unificação RC.5.1
 Unificação manual exclusiva do gestor, com escolha de campos, auditoria e reversão condicionada à integridade dos vínculos. Consulte `php cli/merge-admin.php status`; prepare com `prepare SLUG` e habilite explicitamente com `enable SLUG --confirm=SLUG` após backup e autorização do responsável. `disable SLUG` bloqueia novas operações, desde que não haja unificação ativa. Não habilite empresas reais automaticamente. Testes MariaDB, permissões HTTP e concorrência entre dois POSTs aprovados na demonstração em 17/12/2026. SQL direto e scripts externos exigem manutenção. Ainda não é uma certificação de segurança nem homologação integral do produto.
+
+### Inteligência gerencial RC.6
+- Comercial: métricas por criação do orçamento, comparação do intervalo anterior, funil, rankings e oportunidades. Rascunhos históricos sem revisão não compõem o denominador de aprovação.
+- Financeiro: caixa realizado por pagamento, pendências e vencimentos; resultado de caixa não equivale a lucro contábil ou saldo bancário.
+- Operacional: agenda, situação atual, equipes, pendências em atraso e próximos sete dias; sem data real de conclusão, não mede pontualidade.
+- Estoque: saldo até hoje, consumo no período, reposição e estimativas ao custo cadastrado. Não é avaliação contábil nem soma unidades diferentes.
+- Central gerencial: 36 indicadores, exportação CSV por período e empresa, impressão pelo navegador. O filtro de período não transforma saldos ou situações atuais em fotografias históricas.
+- Sem migração de schema; unificação permanece habilitada somente na demonstração na instalação homologada.
+- Em 17/12/2026 o operador confirmou consultas e CSV nas três empresas, regressões e homologação HTTP (acesso gestor, bloqueio anônimo/operador, CSRF, filtro inválido, exportação sem cache e isolamento de CSV em duas empresas). Testes de impressão, responsividade/mobile, carga e auditoria independente não concluídos. A versão é uma candidata a lançamento, não uma certificação de segurança.
