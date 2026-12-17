@@ -1,5 +1,13 @@
 # Histórico
 
+## 1.0.0-rc.8 — 2026-12-17
+- RC.8.1: controle central explícito por empresa, bloqueio padrão, auditoria e desativação imediata dos fluxos sem remover proteções.
+- RC.8.2: administração visual com confirmação por slug e senha, proteção contra estado divergente e histórico; ajustes da tabela de orçamentos, data de cadastro original, área e moeda sem quebra, status separado de ações.
+- RC.8.3: diagnóstico somente leitura de estrutura por empresa.
+- RC.8.4: preparação restrita a cinco tabelas mediante backup conferido, trava e retomada segura. As três empresas passaram no diagnóstico 12/12 + 5/5; registros da Rede&Cia comparados antes/depois sem divergência.
+- RC.8.5: liberação seletiva da Bacuri, controles independentes e manutenção das proteções manuais após desativação. Testes preliminares, MariaDB descartável e HTTP confirmados pelo operador. A Bacuri foi desabilitada ao final, contas temporárias removidas e auditoria preservada. Rede&Cia permanece bloqueada.
+- Sem homologação de escrita operacional integrada em empresa real; não houve liberação permanente automática. Auditoria independente, carga, restauração integral e validação mobile/impressão continuam pendentes.
+
 ## 1.0.0-rc.7 — 2026-12-17
 - RC.7.1: agendamento a partir de orçamento aprovado, prévia, confirmação e conflitos de agenda.
 - RC.7.2: consumo por instalação, saldo, custo unitário histórico e bloqueios de duplicidade.
