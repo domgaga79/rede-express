@@ -38,10 +38,12 @@ function merge_plan(PDO $d,int $a,int $b,bool $lock=false):array {
     if(one($d,'SELECT o.id FROM orcamentos o JOIN imoveis i ON i.id=o.imovel_id WHERE (o.cliente_id IN (?,?) OR i.cliente_id IN (?,?)) AND o.cliente_id<>i.cliente_id LIMIT 1',[$a,$b,$a,$b]))throw new InvalidArgumentException('Há vínculo inconsistente entre imóvel e orçamento.');
     return ['principal'=>$primary,'secundario'=>$secondary,'vinculos_principal'=>$primaryLinks,'vinculos_secundario'=>$secondaryLinks];
 }
-function merge_apply(PDO $d,int $a,int $b,string $actor):int {
+function merge_fingerprint(array $plan):string {return hash('sha256',json_encode($plan,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE));}
+function merge_apply(PDO $d,int $a,int $b,string $actor,?string $expected=null):int {
     $d->beginTransaction();
     try{
         $s=merge_plan($d,$a,$b,true);
+        if($expected!==null&&!hash_equals(merge_fingerprint($s),$expected))throw new InvalidArgumentException('Os dados mudaram. Revise novamente.');
         q($d,'INSERT INTO cliente_unificacoes(principal_id,secundario_id,snapshot,operador) VALUES(?,?,?,?)',[$a,$b,json_encode($s,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),$actor]);
         $id=(int)$d->lastInsertId();
         foreach(['imoveis','orcamentos'] as $table){
