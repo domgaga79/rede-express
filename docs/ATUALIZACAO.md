@@ -12,3 +12,6 @@ php -l public/index.php && php -l private/bootstrap.php
 ```
 
 O backup contém configuração privada: mantenha fora da raiz web, com acesso restrito. Faça também backup dos bancos antes da homologação. Atualize o navegador e valide login, orçamento, proposta, CRM e mobile.
+
+## RC.2
+Atualize juntos `cli/import-legacy.php`, `private/legacy-validation.php`, `public/assets/app.css`, `tests/legacy-validation.php`, `VERSION` e a documentação. Execute `php -l` nos PHP alterados e os dois testes (`php tests/calc.php` e `php tests/legacy-validation.php`) antes de aceitar a atualização. Preserve `private/config.php`, bancos e chave. Não repita a migração. Para novas migrações, use cópia do legado e usuário somente leitura, simule sem `--apply` e revise todas as linhas `REVISAR` antes de aplicar. Compare bruto, líquido e área; valores históricos podem representar bruto ou líquido. Mantenha backups restritos e teste a restauração em banco descartável. Remova cópias temporárias somente após homologação e retenção autorizada.
