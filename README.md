@@ -1,5 +1,5 @@
 # Rede Express — Gestão de redes de proteção
-**Bacuri Digital | versão 1.0.0-rc.5 (candidata à homologação)**
+**Bacuri Digital | versão 1.0.0-rc.5.1 (homologada na demonstração)**
 
 Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependências Composer. Reimplementação do fluxo de orçamento do sistema Rede & Cia com arquitetura SaaS. Não sobrescreve o legado.
 
@@ -42,4 +42,7 @@ Limites de login por IP/e-mail e por IP, expiração por inatividade (30 minutos
 Clientes, imóveis e orçamentos com pesquisa no banco, paginação de 25/50/100 linhas e ordenação. Orçamentos com filtros de situação e período; CSV continua exportando todos os registros. Histórico por cliente com imóveis e orçamentos. Valores orçados não são receitas. Rotina opcional `php cli/backup.php` para backups locais; configure cron após teste. Importador utiliza identificação do imóvel quando o cliente histórico não foi informado, sem unificar tais clientes automaticamente.
 
 ### Qualidade RC.5
-Painel de revisão exclusivo do gestor: normalização, sugestões de duplicidade, identificação genérica e comparação de contatos e vínculos. Diagnóstico somente leitura, limitado a 2.000 clientes por empresa. Nomes semelhantes são comparados por inicial; contatos exatos também cruzam iniciais. Não confirma identidade nem unifica registros. Execute `php tests/quality.php`.
+Painel de revisão exclusivo do gestor: normalização, sugestões de duplicidade, identificação genérica e comparação de contatos e vínculos. Diagnóstico somente leitura, limitado a 2.000 clientes por empresa. Nomes semelhantes são comparados por inicial; contatos exatos também cruzam iniciais. Não confirma identidade nem unifica registros automaticamente. Execute `php tests/quality.php`.
+
+### Unificação RC.5.1
+Unificação manual exclusiva do gestor, com escolha de campos, auditoria e reversão condicionada à integridade dos vínculos. Consulte `php cli/merge-admin.php status`; prepare com `prepare SLUG` e habilite explicitamente com `enable SLUG --confirm=SLUG` após backup e autorização do responsável. `disable SLUG` bloqueia novas operações, desde que não haja unificação ativa. Não habilite empresas reais automaticamente. Testes MariaDB, permissões HTTP e concorrência entre dois POSTs aprovados na demonstração em 17/12/2026. SQL direto e scripts externos exigem manutenção. Ainda não é uma certificação de segurança nem homologação integral do produto.
