@@ -15,8 +15,8 @@ try{
         foreach(rows($db,'SELECT * FROM empresas ORDER BY id') as $e){
             $scope=integration_scope($e);
             $state=integration_control_state($db,$e);
-            $missing=$scope?integration_missing(tenant($e)):[];
-            echo $e['slug'].' | escopo: '.($scope?'PILOTO':'BLOQUEADO').' | tabelas: '.($scope?($missing?'INCOMPLETAS':'SIM'):'N/A').' | habilitada: '.(integration_policy($e,$state)?'SIM':'NAO').PHP_EOL;
+            $ready=$scope?integration_ready(tenant($e),$e):false;
+            echo $e['slug'].' | escopo: '.($scope?($e['slug']==='demo-segura'?'PILOTO':'CONTROLADO'):'BLOQUEADO').' | tabelas: '.($scope?($ready?'SIM':'INCOMPLETAS'):'N/A').' | habilitada: '.(integration_policy($e,$state)?'SIM':'NAO').PHP_EOL;
         }exit(0);
     }
     if($a==='history'){
@@ -26,10 +26,10 @@ try{
     }
     if(!in_array($a,['enable','disable'],true)||count($argv)!==4||($argv[3]??'')!=='--confirm='.($argv[2]??''))throw new InvalidArgumentException('Uso: status | prepare | history | enable SLUG --confirm=SLUG | disable SLUG --confirm=SLUG');
     $e=one($db,'SELECT * FROM empresas WHERE slug=?',[$argv[2]]);
-    if(!integration_scope($e)||$e['db_name']===config()['database'])throw new InvalidArgumentException('Somente a demonstração homologada pode ser alterada.');
+    if(!integration_scope($e)||$e['slug']!==$argv[2]||$e['db_name']===config()['database'])throw new InvalidArgumentException('Empresa fora do escopo de liberação controlada.');
     $d=tenant($e);$key=tenant_write_lock($d,5);
     try{
-        $ready=$a==='enable'?!integration_missing($d):false;
+        $ready=$a==='enable'?integration_ready($d,$e):false;
         $actor='CLI uid '.(function_exists('posix_geteuid')?(string)posix_geteuid():'indisponível');
         $changed=integration_set($db,$e,$a==='enable',$ready,$actor);
         echo $e['slug'].' | integrações '.($a==='enable'?'habilitadas':'desabilitadas').' | '.($changed?'mudança auditada':'sem mudança').PHP_EOL;
