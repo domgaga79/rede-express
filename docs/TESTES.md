@@ -97,3 +97,22 @@ Conforme saídas de terminal fornecidas pelo operador, as seis etapas foram apro
 - Pagamento manual permanece separado do valor comercial. A margem após materiais não é lucro; dados incompletos retornam N/D. O fluxo não executa etapas automaticamente nem presume pagamento/validade atual.
 - A captura desktop da listagem de fluxo confirmou cabeçalho Custos sem quebra; após corrigir a permissão pública de app.css para 0644, HTTP 200 e Content-Type text/css foram confirmados. Não usar 0600 para CSS, JS, imagens e outros arquivos estáticos servidos pelo Apache.
 - Backup anterior à tabela de garantia confirmado: rede-20261217-154038-bd26ae. Backup final da RC.7 será executado no servidor após a consolidação. Teste de restauração desta versão, carga, auditoria independente e homologação integral mobile/impressão não foram concluídos.
+
+## RC.8 — consolidação da administração de integrações (17/12/2026)
+
+Resultados informados pelo operador da instalação cPanel, sem certificação independente:
+
+| Etapa | Resultado |
+|---|---|
+| RC.8.1 controle central | testes de regras, MariaDB descartável e HTTP OK |
+| RC.8.2 administração visual | confirmação, senha, CSRF, estado divergente, HTTP OK |
+| RC.8.3 prontidão | regras e HTTP OK; metadados somente leitura |
+| RC.8.4 preparação | regras, MariaDB descartável, idempotência e preparação estrutural das três empresas OK |
+| RC.8.5 liberação Bacuri | regras, MariaDB descartável, regressão e HTTP OK |
+
+- RC.8.4: backup da Rede&Cia rede-20261217-163506-f8ff4c; comparação por assinatura dos registros originais antes/depois passou. As três empresas apresentaram 12/12 tabelas básicas e 5/5 integradas.
+- RC.8.5: backup prévio rede-20261217-164925-42b0a1; teste HTTP habilitou/desabilitou apenas Bacuri, eventos centrais #6 e #7, confirmou isolamento, preservou registros operacionais, removeu contas temporárias.
+- Estado final: demo-segura habilitada, bacuri desabilitada mas elegível, redeecia bloqueada. A unificação mantém seu controle separado.
+- Executar testes HTTP somente em janela ociosa, com Bacuri inicialmente desabilitada e demo-segura habilitada; não abrir sessão operacional real enquanto o teste ativar temporariamente a Bacuri. Não executar testes MariaDB em banco cadastrado. A homologação HTTP RC.8.5 não gerou lançamentos operacionais reais.
+- Testar regras: integration-control.php, integration-admin.php, integration-readiness.php, integration-prepare.php e regressões schedule-pilot.php, consumption-pilot.php, receivable-pilot.php, warranty-pilot.php, service-cost-report.php e service-flow.php em tests/.
+- Teste completo de restauração, auditoria independente, carga, mobile e impressão continuam pendentes.
