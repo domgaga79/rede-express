@@ -136,3 +136,25 @@
 .service-flow-table td{overflow-wrap:normal;word-break:normal}
 .service-flow-table td:first-child{min-width:180px;overflow-wrap:anywhere}
 .service-flow-table th:nth-child(6),.service-flow-table td:nth-child(6){min-width:100px}
+
+/* RC8.2 — listagens de orçamentos: data, grandezas e ações. */
+.table.quote-list{max-width:100%;overflow-x:auto}
+.table.quote-list table{min-width:850px;table-layout:auto}
+.quote-list th,.quote-list td{vertical-align:middle;padding:11px 8px}
+.quote-list th{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.quote-list .quote-name{min-width:165px;overflow-wrap:anywhere}
+.quote-list .quote-customer{min-width:135px;overflow-wrap:anywhere}
+.quote-list .quote-date,.quote-list .quote-number{white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
+.quote-list .quote-date{min-width:115px}
+.quote-list .quote-number{text-align:right}
+.quote-list .quote-status{display:inline-flex;align-items:center;gap:5px;border-radius:999px;font-weight:600;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.quote-list .quote-status.status-0{background:#f1f3f5;color:#465261;border:1px solid #b8c2cc}
+.quote-list .quote-status.status-0::before{content:"";width:6px;height:6px;border:1px solid currentColor;border-radius:50%;flex:none}
+.table.quote-list td:last-child:has(.quote-actions){min-width:102px;width:1%}
+.table.quote-list .quote-actions{flex-direction:column;align-items:stretch;gap:5px}
+.quote-list .quote-actions .btn{display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:32px}
+.quote-list .quote-actions .quote-edit{background:#fff;color:#087f70;border:1px solid #087f70}
+.quote-list .quote-actions .quote-edit:hover{background:#e1f5ed}
+.quote-date-note{font-size:12px;margin:10px 0 0}
+@media(min-width:1500px){.table.quote-list td:last-child:has(.quote-actions){min-width:180px}.table.quote-list .quote-actions{flex-direction:row;align-items:center}}
+@media(max-width:760px){.quote-list .quote-actions .btn{min-height:44px}}
