@@ -16,3 +16,7 @@ cons_check(consumption_eligible(['status'=>'Concluída','data'=>'2026-12-17'],'2
 cons_check(!consumption_eligible(['status'=>'Agendada','data'=>'2026-12-17'],'2026-12-17'));
 cons_check(!consumption_eligible(['status'=>'Em execução','data'=>'2026-12-18'],'2026-12-17'));
 echo "OK: piloto, quantidades decimais, seleção, confirmação e situação da instalação.\n";
+
+cons_check(consumption_company(['slug'=>'bacuri','db_name'=>'bacuridi_rede_demo_a','integracoes_enabled'=>false]));
+cons_check(!consumption_company(['slug'=>'bacuri','db_name'=>'bacuridi_rede_demo_b']));
+echo "OK: proteção manual permanece ativa na Bacuri mesmo desabilitada.\n";
