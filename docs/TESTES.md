@@ -204,3 +204,19 @@ Resultados confirmados nos logs fornecidos pelo operador do servidor cPanel; nã
 ### Checklist de aceitação manual
 
 Em demo-segura, com dados fictícios: login/logout e navegação via desktop/mobile; listagem de orçamentos, filtros, moeda/área/data, versões e ações; edição e proposta/impressão PDF, sem dados cortados; CRM, agenda, financeiro, estoque, garantias e relatórios; dashboards, pendências e fluxo por serviço; telas administrativas com perfis autorizados. Não utilizar registros reais para validações de escrita nem liberar empresas adicionais. Registrar resultado e eventuais correções antes da decisão de lançamento.
+
+## 1.0.0 — aceitação visual e lançamento controlado (17/12/2026)
+
+| Verificação | Evidência |
+|---|---|
+| RC.10.5 | 32 scripts de regressão aprovados; gate 0 pendências; segurança 27/27 |
+| Identificação de sessão | Instalação e lint confirmados pelo operador; superadministrador e gestor observados no cabeçalho; Minha conta verificada na demonstração |
+| Visibilidade da senha | Lint no servidor; controle ao vivo alternou password → text → password, sem inserir senha durante o teste |
+| Navegação desktop | 25 telas do gestor em demo-segura, além de edição e proposta; inspeção visual e de largura sem estouro horizontal observado nessas páginas |
+| Ajustes da proposta | Lint, cálculo e listagem aprovados pelo operador; CSS HTTP 200; proposta #4 revisada com valores originais e formato brasileiro |
+| Impressão | Captura do operador mostra prévia de proposta #4 com uma página, tabela e totais completos, sem menu e ações |
+| Responsividade amostral | Capturas do operador, viewport emulado 429 × 667: topo da proposta #4 e início/rodapé do formulário #62, campos e ações adaptados |
+
+A cobertura móvel é amostral; não houve verificação visual integral de todas as tabelas, abertura do menu emulada, PDF multipágina, dispositivos físicos ou todos os navegadores. A prévia de impressão não equivale a validar um arquivo PDF salvo. O lançamento 1.0.0 é controlado, com escopo administrativo preservado; não implica auditoria independente, teste de carga concorrente, recuperação integral dos quatro bancos em ambiente isolado ou certificação de escrita integrada em empresa real.
+
+A instalação final requer nova execução do gate, perímetro HTTP, testes e backup verificado. Se houver nova ocorrência ou mudança de estado administrativo, interrompa e diagnostique. A aprovação de lançamento não autoriza integrações na Rede&Cia nem unificação em empresas reais.
