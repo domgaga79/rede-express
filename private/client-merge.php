@@ -39,17 +39,30 @@ function merge_plan(PDO $d,int $a,int $b,bool $lock=false):array {
     return ['principal'=>$primary,'secundario'=>$secondary,'vinculos_principal'=>$primaryLinks,'vinculos_secundario'=>$secondaryLinks];
 }
 function merge_fingerprint(array $plan):string {return hash('sha256',json_encode($plan,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE));}
-function merge_apply(PDO $d,int $a,int $b,string $actor,?string $expected=null):int {
+function merge_fields(array $plan,array $choices):array {
+    $out=$plan['principal'];
+    foreach($choices as $field=>$source){
+        if(!in_array($field,['nome','telefone','email','endereco'],true)||!in_array($source,['principal','secundario'],true))throw new InvalidArgumentException('Escolha cadastral inválida.');
+        $out[$field]=$plan[$source][$field];
+    }
+    if(trim((string)$out['nome'])==='')throw new InvalidArgumentException('Nome obrigatório.');
+    return $out;
+}
+function merge_apply(PDO $d,int $a,int $b,string $actor,?string $expected=null,array $choices=[]):int {
     $d->beginTransaction();
     try{
         $s=merge_plan($d,$a,$b,true);
         if($expected!==null&&!hash_equals(merge_fingerprint($s),$expected))throw new InvalidArgumentException('Os dados mudaram. Revise novamente.');
+        $s['resultado']=merge_fields($s,$choices);
+        $s['escolhas']=$choices;
         q($d,'INSERT INTO cliente_unificacoes(principal_id,secundario_id,snapshot,operador) VALUES(?,?,?,?)',[$a,$b,json_encode($s,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),$actor]);
         $id=(int)$d->lastInsertId();
         foreach(['imoveis','orcamentos'] as $table){
             $n=q($d,"UPDATE $table SET cliente_id=? WHERE cliente_id=?",[$a,$b])->rowCount();
             if($n!==count($s['vinculos_secundario'][$table]))throw new RuntimeException('Quantidade de vínculos mudou.');
         }
+        $v=$s['resultado'];
+        q($d,'UPDATE clientes SET nome=?,telefone=?,email=?,endereco=? WHERE id=?',[$v['nome'],$v['telefone'],$v['email'],$v['endereco'],$a]);
         if(q($d,'DELETE FROM clientes WHERE id=?',[$b])->rowCount()!==1)throw new RuntimeException('Cadastro secundário não arquivado.');
         $d->commit();return $id;
     }catch(Throwable $e){if($d->inTransaction())$d->rollBack();throw $e;}
@@ -62,7 +75,7 @@ function merge_undo(PDO $d,int $id,string $actor):void {
         $s=json_decode($m['snapshot'],true,512,JSON_THROW_ON_ERROR);
         $a=(int)$m['principal_id'];$b=(int)$m['secundario_id'];
         $primary=merge_client($d,$a,true);
-        if(!$primary||$primary!==$s['principal']||merge_client($d,$b,true))throw new InvalidArgumentException('Cadastro principal alterado ou ID secundário ocupado; reversão bloqueada.');
+        if(!$primary||$primary!==($s['resultado']??$s['principal'])||merge_client($d,$b,true))throw new InvalidArgumentException('Cadastro principal alterado ou ID secundário ocupado; reversão bloqueada.');
         $current=merge_links($d,$a,true);
         foreach(['imoveis','orcamentos'] as $table){
             $expected=array_merge($s['vinculos_principal'][$table],$s['vinculos_secundario'][$table]);sort($expected,SORT_NUMERIC);
@@ -74,6 +87,8 @@ function merge_undo(PDO $d,int $id,string $actor):void {
         foreach(rows($d,'SELECT id,imovel_id FROM orcamentos WHERE cliente_id=? FOR UPDATE',[$a]) as $r){
             if($r['imovel_id']!==null && isset($moved[(int)$r['imovel_id']])!==isset($movedQuotes[(int)$r['id']]))throw new InvalidArgumentException('Vínculo imóvel/orçamento mudou; reversão bloqueada.');
         }
+        $v=$s['principal'];
+        q($d,'UPDATE clientes SET nome=?,telefone=?,email=?,endereco=? WHERE id=?',[$v['nome'],$v['telefone'],$v['email'],$v['endereco'],$a]);
         $c=$s['secundario'];
         q($d,'INSERT INTO clientes(id,nome,telefone,email,endereco) VALUES(?,?,?,?,?)',[$b,$c['nome'],$c['telefone'],$c['email'],$c['endereco']]);
         foreach(['imoveis','orcamentos'] as $table)foreach($s['vinculos_secundario'][$table] as $link){
