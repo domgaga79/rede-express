@@ -35,3 +35,6 @@ Para RC.3: `php tests/auth-security.php` verifica regras puras. Testar login, lo
 
 ## RC.4
 RC.3 teve lint, testes de regras e atributos de cookie confirmados pelo operador. Backup multitenant executado manualmente e hashes conferidos; cron configurado, execução periódica ainda não comprovada. Importador recebeu ajuste de identificação histórica. Para RC.4 executar `php tests/listings.php` e testes anteriores. Homologar filtros, paginação, histórico, CSV completo, navegação mobile e isolamento autenticado. Não confundir teste de regras puras com teste SQL real.
+
+## RC.5
+RC.4 teve lint, testes de regras e disponibilidade HTTP confirmados pelo operador. RC.5: executar `php tests/quality.php` e os testes anteriores; validar painel com gestor, ausência de acesso por operador, paginação e isolamento de empresas em sessão autenticada. O diagnóstico é heurístico e limitado a 2.000 clientes; não altera registros. A unificação transacional e a reversão ficam para uma etapa posterior.
