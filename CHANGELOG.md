@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.0.0 — 2026-12-17 (lançamento controlado)
+- Identificação do nome, perfil e e-mail da sessão no cabeçalho; Minha conta com dados do usuário e troca de senha.
+- Login com botão acessível para mostrar/ocultar senha localmente, ocultação inicial e após envio.
+- Proposta em formato brasileiro para medidas, área e desconto, dados empresariais vazios sem separadores soltos, garantia não informada explícita, tabela com rolagem independente e estilo de impressão.
+- Regressões de cálculo/listagem e lint confirmadas no cPanel após os ajustes; revisão visual desktop da demonstração, prévia de impressão de uma proposta e amostras responsivas de proposta/edição em 429 × 667.
+- Consolidação sem DDL, recálculo, ativação ou alteração de permissões. Aprovação/instalação controlada pelo operador; limitações de cobertura documentadas em docs/TESTES.md.
+
 ## 1.0.0-rc.10 — 2026-12-17
 - RC.10.1: auditoria somente leitura, 126 verificações e revisão de diferenças históricas da Rede&Cia sem alterar os valores.
 - RC.10.2: 27 verificações da implantação HTTP e configuração, zero pendências.
