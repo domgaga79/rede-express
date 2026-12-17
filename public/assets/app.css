@@ -110,3 +110,21 @@
 .report-metrics>.panel>small:last-child{line-height:1.4}
 @media(max-width:760px){.grid.report-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}.report-metrics>.panel{padding:14px}}
 @media print{.grid.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.report-metrics .metric{font-size:17px}}
+
+/* RC.6.6 — relatório consolidado e impressão gerencial */
+.management-report-heading{justify-content:space-between;align-items:center;margin-bottom:12px}
+.management-report-heading h2{margin:0}
+.management-report .management-value{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.management-report .table th:nth-child(2),.management-report .table td:nth-child(2){text-align:right}
+.management-report-header p:last-child{margin-bottom:0}
+@media print{
+  .management-report{font-size:11pt;color:#172b3a}
+  .management-report-header,.management-report-section{margin:0 0 12pt;padding:0!important}
+  .management-report-section{break-inside:avoid}
+  .management-report .table{overflow:visible!important}
+  .management-report .table table{width:100%;min-width:0!important;table-layout:auto}
+  .management-report th,.management-report td{padding:5pt 6pt;white-space:normal}
+  .management-report td.management-value{white-space:nowrap}
+  .management-report h2{font-size:14pt}
+  .management-report thead{display:table-header-group}
+}
