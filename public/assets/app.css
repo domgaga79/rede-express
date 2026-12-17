@@ -101,3 +101,12 @@
 @media(min-width:1200px){.merge-history-filters{grid-template-columns:repeat(4,minmax(0,1fr)) auto}.merge-history-filters .merge-filter-actions{grid-column:auto}}
 @media(max-width:760px){.merge-history-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.merge-history-filters .merge-filter-actions{grid-column:1/-1}}
 @media(max-width:380px){.merge-history-filters{grid-template-columns:minmax(0,1fr)}}
+
+/* RC.6 — indicadores com largura adequada e valores monetários inteiros */
+.grid.report-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px;margin-bottom:20px;align-items:stretch}
+.report-metrics>.panel{margin:0;padding:18px;min-width:0;container-type:inline-size;display:flex;flex-direction:column;gap:7px}
+.report-metrics>.panel>small:first-child{min-height:2.8em;line-height:1.4}
+.report-metrics .metric{margin:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:clamp(13px,8.2cqi,28px);line-height:1.25;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.report-metrics>.panel>small:last-child{line-height:1.4}
+@media(max-width:760px){.grid.report-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}.report-metrics>.panel{padding:14px}}
+@media print{.grid.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.report-metrics .metric{font-size:17px}}
