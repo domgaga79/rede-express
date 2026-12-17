@@ -1,5 +1,13 @@
 # Histórico
 
+## 1.0.0-rc.10 — 2026-12-17
+- RC.10.1: auditoria somente leitura, 126 verificações e revisão de diferenças históricas da Rede&Cia sem alterar os valores.
+- RC.10.2: 27 verificações da implantação HTTP e configuração, zero pendências.
+- RC.10.3: manifesto e gzip dos quatro dumps, restauração isolada da demonstração, 18 tabelas e 481 registros conferidos, limpeza confirmada.
+- RC.10.4: 33 operações e 99 amostras locais PHP/SQL, nenhuma revisão/falha, máximo observado 40,89 ms.
+- RC.10.5: 32 scripts de regressão aprovados, correção de inclusão duplicada do verificador, gate e segurança aprovados e backup final anterior à consolidação conferido.
+- Sem DDL, mudança de permissões ou permissões adicionais de integração/unificação. A etapa de publicação estável é separada; limites de homologação constam em docs/TESTES.md.
+
 ## 1.0.0-rc.9 — 2026-12-17
 - RC.9.1: central de pendências por serviço (nove categorias, busca literal, escopo aprovado/concluído, prioridade e paginação).
 - RC.9.2: alertas operacionais no dashboard com totais de atrasos, revisões e etapas pendentes e atalhos filtrados.
