@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.0.0-rc.4 — 2026-12-16
+- Pesquisa parametrizada, ordenação e paginação no banco para clientes, imóveis e orçamentos.
+- Filtros de situação e data de criação dos orçamentos; histórico paginado por cliente, com imóveis e valor orçado.
+- Importador usa identificação histórica do imóvel quando o nome do cliente está vazio; sem deduplicação automática nesse caso.
+- Rotina opcional de backup local dos bancos cadastrados, configuração e manifesto, com retenção diária/semanal/mensal.
+- Sem alterações de schema. Testes unitários de listagens adicionados; homologação autenticada e visual pendente.
+
 ## 1.0.0-rc.3 — 2026-12-16
 - Limitação adicional de autenticação por IP (40 solicitações em 15 minutos), mantendo o limite de 8 por IP/e-mail; IP contabiliza também logins bem-sucedidos.
 - Sessões autenticadas expiram após 30 minutos de inatividade ou 12 horas de duração; sessões anteriores exigem novo login. Logout remove o cookie. Sessões somente por cookies.
