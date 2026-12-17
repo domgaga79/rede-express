@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/service-tracking.php';
 
 // Etapas independentes: não presume pagamento, execução ou garantia.
 function flow_states(array $quote,array $installations,?array $batch,bool $manualReceipts,array $metrics,string $today):array{
@@ -68,6 +69,7 @@ function flow_page(PDO $d,int $id,array $g):void{
     $p=commercial_period($g);
     echo '<div class="panel"><h2>Fluxo por serviço</h2><form method="get" class="list-controls"><input type="hidden" name="p" value="fluxo-servico"><label>De<input type="date" name="inicio" value="'.h($p['inicio']).'"></label><label>Até<input type="date" name="fim" value="'.h($p['fim']).'"></label><div class="actions"><button>Filtrar</button><a class="btn secondary" href="?p=fluxo-servico">Limpar</a></div></form><p class="muted">Período de criação do orçamento. Situações atuais, sem alterar os registros.</p></div>';
     if($p['error']!==''){notice($p['error'],true);return;}
+    tracking_panel($d,$g,$today);
     $where=$p['sql'];$args=$p['params'];$total=(int)one($d,'SELECT COUNT(*) AS n FROM orcamentos'.$where,$args)['n'];
     $paging=list_paging($total,$g['page']??1,25);
     $rs=rows($d,'SELECT id,titulo,status,total,bruto FROM orcamentos'.$where.' ORDER BY criado DESC,id DESC LIMIT '.$paging['size'].' OFFSET '.$paging['offset'],$args);
