@@ -22,13 +22,13 @@ function integration_admin_stored(array $e,?array $r):int{
 function integration_admin_apply(PDO $db,array $u,int $id,array $g):void{
     if(!integration_super($u))throw new InvalidArgumentException('Operação administrativa não permitida.');
     $e=one($db,'SELECT * FROM empresas WHERE id=?',[$id]);
-    if(!integration_scope($e)||$e['db_name']===config()['database'])throw new InvalidArgumentException('Somente a demonstração homologada pode ser alterada.');
+    if(!integration_scope($e)||$e['db_name']===config()['database'])throw new InvalidArgumentException('Empresa fora do escopo de liberação controlada.');
     $p=integration_admin_payload($e,$u,$g);
     $d=tenant($e);$key=tenant_write_lock($d,5);
     try{
         $current=integration_control_state($db,$e);
         if(integration_admin_stored($e,$current)!==$p['expected'])throw new InvalidArgumentException('Estado alterado por outro operador. Atualize a página.');
-        $ready=$p['enable']?!integration_missing($d):false;
+        $ready=$p['enable']?integration_ready($d,$e):false;
         if(!integration_set($db,$e,$p['enable'],$ready,'WEB super #'.(int)$u['id']))throw new InvalidArgumentException('Estado já alterado. Atualize a página.');
     }finally{tenant_write_unlock($d,$key);}
 }
@@ -47,10 +47,10 @@ function integration_admin_page(PDO $db,array $u,int $id):void{
     }catch(Throwable $ex){error_log('Controle administrativo indisponível.');notice('Controle central indisponível. Execute a preparação administrativa no terminal.',true);return;}
     $enabled=count(array_filter($data,fn($x)=>$x['effective']));
     echo '<div class="grid report-metrics">';metric('Empresas',(string)count($data));metric('Integrações habilitadas',(string)$enabled);metric('Integrações bloqueadas',(string)(count($data)-$enabled));echo '</div>';
-    echo '<div class="panel"><h2>Integrações por empresa</h2><p class="muted">Nesta versão, apenas a demonstração homologada pode ser habilitada. Empresas reais permanecem fora do piloto.</p><div class="table"><table><tr><th>Empresa</th><th>Conta</th><th>Escopo</th><th>Integrações</th><th>Ação</th></tr>';
+    echo '<div class="panel"><h2>Integrações por empresa</h2><p class="muted">A demonstração e a Bacuri Digital podem ser habilitadas individualmente mediante confirmação. A Rede&Cia permanece bloqueada.</p><div class="table"><table><tr><th>Empresa</th><th>Conta</th><th>Escopo</th><th>Integrações</th><th>Ação</th></tr>';
     foreach($data as $item){
         $e=$item['empresa'];$status=$item['effective']?'Habilitadas':($item['stored']?'Bloqueadas pela conta':'Desabilitadas');
-        echo '<tr><td>'.h($e['nome']).' <small>('.h($e['slug']).')</small></td><td>'.($e['ativo']?'Ativa':'Bloqueada').'</td><td>'.($item['scope']?'Piloto':'Fora do piloto').'</td><td><span class="tag">'.h($status).'</span></td><td>'.($item['scope']?'<a href="?p=integracoes-admin&amp;id='.(int)$e['id'].'">Gerenciar</a>':'Bloqueado').'</td></tr>';
+        echo '<tr><td>'.h($e['nome']).' <small>('.h($e['slug']).')</small></td><td>'.($e['ativo']?'Ativa':'Bloqueada').'</td><td>'.h(integration_scope_label($e)).'</td><td><span class="tag">'.h($status).'</span></td><td>'.($item['scope']?'<a href="?p=integracoes-admin&amp;id='.(int)$e['id'].'">Gerenciar</a>':'Bloqueado').'</td></tr>';
     }
     echo '</table></div></div>';
     if($id){
@@ -58,9 +58,9 @@ function integration_admin_page(PDO $db,array $u,int $id):void{
         elseif(!$target['scope']){http_response_code(404);notice('Empresa fora do piloto.',true);}
         else{
             $e=$target['empresa'];$ready=false;
-            try{$full=one($db,'SELECT * FROM empresas WHERE id=?',[$e['id']]);if(integration_scope($full))$ready=!integration_missing(tenant($full));}catch(Throwable $ex){error_log('Não foi possível verificar tabelas piloto.');}
+            try{$full=one($db,'SELECT * FROM empresas WHERE id=?',[$e['id']]);if(integration_scope($full))$ready=integration_ready(tenant($full),$full);}catch(Throwable $ex){error_log('Não foi possível verificar tabelas piloto.');}
             $enable=$target['stored']===0;$allowed=!$enable||($ready&&!empty($e['ativo']));
-            echo '<div class="panel"><h2>'.h($e['nome']).'</h2><p>Tabelas piloto: '.($ready?'Preparadas':'Indisponíveis ou incompletas').'</p><p class="muted">A desativação bloqueia os novos fluxos integrados, sem remover dados, proteções ou o acesso manual ao pós-venda.</p>';
+            echo '<div class="panel"><h2>'.h($e['nome']).'</h2><p>Estrutura de integração: '.($ready?'Preparadas':'Indisponíveis ou incompletas').'</p><p class="muted">A desativação bloqueia os novos fluxos integrados, sem remover dados, proteções ou o acesso manual ao pós-venda.</p>';
             if($allowed){
                 echo '<form method="post" action="?p=integracoes-admin&amp;id='.(int)$e['id'].'">'.csrf().'<input type="hidden" name="acao" value="'.($enable?'enable':'disable').'"><input type="hidden" name="estado_anterior" value="'.$target['stored'].'"><div class="fields">';
                 field('confirmacao','Digite '.(string)$e['slug'],'','text',true);field('senha_atual','Sua senha administrativa','','password',true);
