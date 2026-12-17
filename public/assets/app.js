@@ -23,3 +23,25 @@ if (mobileMenu) {
 // Unificações: não usar manipuladores inline (CSP script-src self).
 document.addEventListener('submit',e=>{const f=e.target;if(!f.matches('form[data-merge-submit]'))return;if(f.dataset.sent){e.preventDefault();return;}f.dataset.sent='1';f.querySelectorAll('button[type=submit],button:not([type])').forEach(b=>b.disabled=true);});
 window.addEventListener('pageshow',()=>{document.querySelectorAll('form[data-merge-submit]').forEach(f=>{delete f.dataset.sent;f.querySelectorAll('button[type=submit],button:not([type])').forEach(b=>b.disabled=false);});});
+
+ 
+// Login: alterna apenas a visibilidade local da senha, sem ler seu valor.
+const passwordToggle = document.querySelector('[data-password-toggle]');
+if (passwordToggle) {
+  const passwordInput = document.getElementById('login-password');
+  if (passwordInput) {
+    const setPasswordVisible = visible => {
+      passwordInput.type = visible ? 'text' : 'password';
+      const label = visible ? 'Ocultar senha' : 'Mostrar senha';
+      passwordToggle.setAttribute('aria-label', label);
+      passwordToggle.title = label;
+      passwordToggle.querySelector('[data-eye-open]').hidden = visible;
+      passwordToggle.querySelector('[data-eye-closed]').hidden = !visible;
+    };
+    setPasswordVisible(false);
+    passwordToggle.hidden = false;
+    passwordToggle.addEventListener('click', () => setPasswordVisible(passwordInput.type === 'password'));
+    passwordInput.form?.addEventListener('submit', () => setPasswordVisible(false));
+    window.addEventListener('pageshow', () => setPasswordVisible(false));
+  }
+}
