@@ -176,3 +176,19 @@ Resultados confirmados nos logs fornecidos pelo operador do servidor cPanel; nã
 - Registra primeira execução, mediana e máximo, sem imprimir registros. Limiar de triagem escolhido para este ensaio: mediana >= 500 ms ou máximo >= 1000 ms. EXPLAIN resume passos, varreduras ALL, temporárias, filesort e maior estimativa de linhas. Tais indicadores não justificam índices automaticamente.
 - Executar em horário ocioso. Código de saída 0 sem revisões/falhas; 1 falha; 2 revisão de latência. Sem DDL, alteração de permissões ou escrita de dados empresariais.
 - Mede PHP/SQL localmente, sem renderização, HTTP autenticado, concorrência, estresse ou garantias de escalabilidade. Homologação no servidor pendente.
+
+### Resultado RC.10.4 (17/12/2026)
+
+- Lint e testes preliminares aprovados. 33 operações, 99 amostras sequenciais, zero revisões de latência e zero falhas.
+- Maior tempo observado: 40,89 ms (central gerencial, demo-segura); maior mediana 35,31 ms (funil e rankings, Rede&Cia). Na Bacuri, maior tempo 12,93 ms.
+- EXPLAIN identificou varreduras, temporárias e ordenações; com os volumes atuais não houve motivo medido para DDL/novos índices. Reavaliar quando o volume crescer. Não é teste de carga ou tempo de página.
+- Integrações permaneceram habilitadas na Bacuri e demonstração, bloqueadas na Rede&Cia. O operador confirmou remoção do banco e usuário descartáveis da RC.10.3 (status 1 em ambos).
+
+## RC.10.5 — revisão final da instalação (preparada)
+
+- `php tests/release-gate.php`: regra de baseline fechado.
+- `php cli/release-gate.php`: confere catálogo das três empresas, identidade, conta ativa, estado independente das integrações/unificações, compatibilidade estrutural, 42 regras por empresa e ocorrências do baseline. Na Rede&Cia exige 81 itens e 11 totais históricos, sem medidas/preços inválidos, diferenças de área até 0,001 m² por item, valores até R$ 0,01 por item e diferença de R$ 0,01 por orçamento com bruto/área preservados. A comparação é de regras e contagens, não certificação individual dos registros históricos.
+- Executar em janela ociosa; qualquer divergência de baseline requer diagnóstico humano. Não altera registros, permissões, módulos ou versão.
+- Regredir testes unitários locais indicados na instalação, verificar perímetro HTTP e gerar/validar backup final. Não repetir testes que criam usuários ou alteram estado de empresas sem planejamento.
+- Limites remanescentes: segurança independente, carga simultânea, recuperação integral de bancos reais/central em ambiente isolado, validação visual mobile/impressão completa e escrita integrada em empresa real. A revisão não autoriza liberar Rede&Cia ou habilitar unificação em empresa real. O comando legado de habilitação de unificação ainda exige VERSION RC.5.1; a revisão não modifica esse controle.
+- A revisão final ainda não foi executada no servidor; VERSION permanece 1.0.0-rc.9 até a consolidação posterior.
