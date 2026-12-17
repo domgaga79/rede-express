@@ -94,13 +94,13 @@ function readiness_page(PDO $db,array $u,int $id):void{
     if(!integration_super($u)){http_response_code(404);return;}
     $companies=rows($db,'SELECT id,nome,slug,db_name,ativo FROM empresas ORDER BY nome,id');
     echo '<div class="panel"><h2>Diagnóstico de prontidão</h2><p class="muted">Somente leitura de metadados. Estrutura compatível não equivale a homologação nem habilita integrações.</p><div class="table"><table><tr><th>Empresa</th><th>Conta</th><th>Escopo de integração</th><th>Diagnóstico</th></tr>';
-    foreach($companies as $e)echo '<tr><td>'.h($e['nome']).'</td><td>'.($e['ativo']?'Ativa':'Bloqueada').'</td><td>'.(integration_scope($e)?'Piloto':'Fora do piloto').'</td><td>'.(readiness_identity($e)?'<a href="?p=diagnostico-integracoes&amp;id='.(int)$e['id'].'">Verificar estrutura</a>':'Identidade não homologada').'</td></tr>';
+    foreach($companies as $e)echo '<tr><td>'.h($e['nome']).'</td><td>'.($e['ativo']?'Ativa':'Bloqueada').'</td><td>'.h(integration_scope_label($e)).'</td><td>'.(readiness_identity($e)?'<a href="?p=diagnostico-integracoes&amp;id='.(int)$e['id'].'">Verificar estrutura</a>':'Identidade não homologada').'</td></tr>';
     echo '</table></div><p><a href="?p=integracoes-admin">Voltar às integrações</a></p></div>';
     if(!$id)return;
     $e=one($db,'SELECT * FROM empresas WHERE id=?',[$id]);
     if(!readiness_identity($e)){http_response_code(404);notice('Empresa não homologada para diagnóstico.',true);return;}
     try{$r=readiness_load($db,$e);}catch(Throwable $ex){error_log('Diagnóstico estrutural indisponível.');notice('Não foi possível verificar a estrutura desta empresa.',true);return;}
-    echo '<div class="panel"><h2>'.h($e['nome']).'</h2><p>'.($r['compatible']?'Estrutura básica compatível':'Estrutura com pendências').'. '.(integration_scope($e)?'Empresa piloto.':'Integrações continuam bloqueadas.').'</p><p class="muted">Não verifica tipos de todas as colunas, integridade dos dados, permissões de escrita ou funcionamento em produção.</p></div><div class="grid report-metrics">';
+    echo '<div class="panel"><h2>'.h($e['nome']).'</h2><p>'.($r['compatible']?'Estrutura básica compatível':'Estrutura com pendências').'. '.(integration_policy($e,integration_control_state($db,$e))?'Integrações habilitadas.':'Integrações continuam bloqueadas.').'</p><p class="muted">Não verifica tipos de todas as colunas, integridade dos dados, permissões de escrita ou funcionamento em produção.</p></div><div class="grid report-metrics">';
     metric('Tabelas básicas',$r['summary']['base']['ok'].' / '.$r['summary']['base']['total']);
     metric('Tabelas integradas',$r['summary']['integration']['ok'].' / '.$r['summary']['integration']['total']);
     echo '</div><div class="panel"><h2>Verificações estruturais</h2><div class="table"><table><tr><th>Tabela</th><th>Grupo</th><th>Situação</th><th>Pendências</th></tr>';
