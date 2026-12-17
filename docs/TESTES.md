@@ -41,3 +41,6 @@ RC.4 teve lint, testes de regras e disponibilidade HTTP confirmados pelo operado
 
 ## RC.5.1 — prévia de unificação
 O teste isolado `tests/merge-mariadb.php` foi aprovado em MariaDB pelo operador; banco descartável removido. A rota `?p=revisar-unificacao&a=ID&b=ID` é somente leitura e restrita ao gestor. Execute `php tests/merge-review.php`; homologue seleção do principal, pares inválidos, acesso por operador e isolamento entre empresas. A execução da unificação e da reversão não está disponível na interface. Não executar o núcleo em produção sem janela de manutenção e controle dos escritores concorrentes. VERSION permanece RC.5 até conclusão.
+
+### Trava cooperativa de escrita
+Execute `php tests/tenant-write-lock.php` em horário ocioso: duas conexões ao banco demo-segura, sem alterações de dados. Valida exclusão mútua e liberação. POSTs autenticados de empresas passam a adquirir a trava; scripts CLI e SQL direto ainda não participam. A interface de revisão segue somente leitura; não habilitar unificação até integrar os escritores restantes e testar conflitos entre requisições HTTP. VERSION permanece RC.5.
