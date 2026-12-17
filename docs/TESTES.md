@@ -78,3 +78,22 @@ A demonstração retornou 62 orçamentos, 25 instalações e 15 materiais; o rel
 `tests/reports-http.php` é um teste CLI específico da instalação homologada. Executar em horário ocioso, com cURL, HTTPS e as empresas demo-segura e bacuri ativas. Cria contas temporárias nesses ambientes e as remove; não acessa Rede&Cia durante o teste HTTP. Não use o teste para provocar bloqueios de autenticação. Dados comerciais não são gravados pelo teste. A comparação exata de CSV pressupõe ausência de alterações simultâneas durante a execução.
 
 Checklist visual: nos cinco relatórios, validar desktop e mobile, filtro e limpar, legibilidade dos cards monetários e rolagem de tabelas; na central, imprimir/salvar PDF e conferir ausência de menu, cortes de colunas e identificação de empresa/período. Não considerar o marcador data-print como confirmação de saída PDF.
+
+## RC.7 — homologação do piloto (17/12/2026)
+
+Conforme saídas de terminal fornecidas pelo operador, as seis etapas foram aprovadas na instalação cPanel/MariaDB, com usuários temporários e dados fictícios removidos. Testes de banco foram executados em bancos descartáveis e removidos. A demonstração foi o único tenant com novas tabelas RC.7.
+
+| Etapa | Regras PHP | MariaDB descartável | HTTP na demonstração |
+|---|---|---|---|
+| RC.7.1 Agendamento | `tests/schedule-pilot.php` OK | `tests/schedule-mariadb.php` OK | `tests/schedule-http.php` OK |
+| RC.7.2 Consumo | `tests/consumption-pilot.php` OK | `tests/consumption-mariadb.php` OK | `tests/consumption-http.php` OK |
+| RC.7.3 Recebíveis | `tests/receivable-pilot.php` OK | `tests/receivable-mariadb.php` OK | `tests/receivable-http.php` OK |
+| RC.7.4 Custos e margem | `tests/service-cost-report.php` OK | `tests/service-cost-mariadb.php` OK | `tests/service-cost-http.php` OK |
+| RC.7.5 Garantias | `tests/warranty-pilot.php` OK | `tests/warranty-mariadb.php` OK | `tests/warranty-http.php` OK |
+| RC.7.6 Fluxo | `tests/service-flow.php` OK | `tests/service-flow-mariadb.php` OK | `tests/service-flow-http.php` OK |
+
+- Testes de integração usam bancos descartáveis vazios com sufixo específico e recusam bancos cadastrados. Nunca apontar para bancos operacionais. Os testes HTTP são específicos da instalação HTTPS com demo-segura e bacuri ativas; exigem janela ociosa, cURL, permissões e tabelas piloto preparadas. Criam contas temporárias, dados fictícios e, onde aplicável, auditoria; verificam a limpeza. Em caso de falha de limpeza, revisar os identificadores reportados, sem exclusão genérica.
+- Confirmados bloqueio anônimo, operador na nova emissão/consulta, gestor de outra empresa, CSRF, confirmação e prévia conforme etapa; consumo/recebíveis/garantia de vínculo único, rollback pelo teste SQL, e fluxos de leitura sem mutação. O agendamento impede conflitos e não usa data real de conclusão (a data da agenda não comprova a execução).
+- Pagamento manual permanece separado do valor comercial. A margem após materiais não é lucro; dados incompletos retornam N/D. O fluxo não executa etapas automaticamente nem presume pagamento/validade atual.
+- A captura desktop da listagem de fluxo confirmou cabeçalho Custos sem quebra; após corrigir a permissão pública de app.css para 0644, HTTP 200 e Content-Type text/css foram confirmados. Não usar 0600 para CSS, JS, imagens e outros arquivos estáticos servidos pelo Apache.
+- Backup anterior à tabela de garantia confirmado: rede-20261217-154038-bd26ae. Backup final da RC.7 será executado no servidor após a consolidação. Teste de restauração desta versão, carga, auditoria independente e homologação integral mobile/impressão não foram concluídos.
