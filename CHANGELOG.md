@@ -1,5 +1,15 @@
 # Histórico
 
+## 1.0.0-rc.6 — 2026-12-17
+- RC.6.1–6.2: dashboard comercial, comparação de períodos equivalentes, funil por situação, ranking de clientes/ambientes, oportunidades e tratamento de históricos sem revisão.
+- RC.6.3: inteligência financeira com pagamentos realizados, pendências, vencimentos e horizontes de 7/15/30 dias.
+- RC.6.4: desempenho operacional por equipe, agenda, conclusão e pendências, sem inferir prazo real de conclusão.
+- RC.6.5: saldo, consumo, alertas de reposição e valor estimado ao custo atual cadastrado.
+- RC.6.6: central gerencial (36 indicadores), filtros, CSV com proteção de textos contra fórmulas e impressão/PDF pelo navegador; acesso exclusivo de gestor e sem alteração de schema.
+- Cards de relatórios responsivos e valores monetários sem quebra intencional.
+- Homologação funcional e HTTP confirmada em 17/12/2026 pelo operador; exportação filtrada comparada ao resultado local, isolamento entre duas empresas e usuários temporários removidos. Unificação continua bloqueada nas empresas reais.
+- Homologação visual completa e impressão, auditoria independente e teste de carga permanecem pendentes.
+
 ## 1.0.0-rc.5.1 — 2026-12-17
 - Unificação manual de clientes com escolha dos campos, prévia validada, preservação dos vínculos e auditoria transacional.
 - Reversão com verificações de alterações posteriores; histórico filtrável; confirmação explícita e autorização de gestor por empresa.
