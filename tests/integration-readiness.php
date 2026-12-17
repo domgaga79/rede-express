@@ -6,7 +6,7 @@ foreach(['bacuri'=>'bacuridi_rede_demo_a','demo-segura'=>'bacuridi_rede_demo_b',
     $e=['id'=>1,'slug'=>$slug,'db_name'=>$name,'ativo'=>1];
     rd_check(readiness_identity($e),'Identidade conhecida');
     rd_check(!readiness_identity(array_replace($e,['db_name'=>'bacuridi_rede_core'])),'Banco central bloqueado');
-    rd_check(integration_scope($e)===($slug==='demo-segura'),'Escopo inalterado');
+    rd_check(integration_scope($e)===($slug!=='redeecia'),'Escopo controlado');
 }
 rd_check(!readiness_identity(null)&&!readiness_identity(['id'=>1,'slug'=>'outro','db_name'=>'bacuridi_rede_demo_b']),'Identidade desconhecida');
 $m=[];
