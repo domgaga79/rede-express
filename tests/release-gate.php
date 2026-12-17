@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
-require __DIR__.'/../private/release-gate.php';
+require_once __DIR__.'/../private/release-audit.php';
+require_once __DIR__.'/../private/integration-control.php';
+require_once __DIR__.'/../private/merge-pilot.php';
+require_once __DIR__.'/../private/release-gate.php';
 function check(bool $ok,string $label):void{if(!$ok){fwrite(STDERR,"FALHA: $label\n");exit(1);}}
 $r=['structure'=>['compatible'=>true],'summary'=>['checks'=>42,'integridade'=>0,'revisao'=>0],'checks'=>[]];
 check(release_gate_audit('bacuri',$r)&&release_gate_audit('demo-segura',$r),'bases limpas');
