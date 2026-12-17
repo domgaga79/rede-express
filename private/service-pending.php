@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/service-pending-export.php';
 
 // Cada linha representa uma categoria de pendência de um orçamento, não um lançamento.
 function pending_categories():array{
@@ -87,9 +88,8 @@ function pending_load(PDO $d,array $g,string $today):array{
     $summary=pending_summary($d,$s);
     $total=$f['tipo']===''?array_sum($summary):$summary[$f['tipo']];
     $p=list_paging($total,$g['pg']??1,25);
-    $sql='SELECT * FROM ('.$s['sql'].') pend';$params=$s['params'];
-    if($f['tipo']!==''){$sql.=' WHERE tipo=?';$params[]=$f['tipo'];}
-    $items=rows($d,$sql.' ORDER BY prioridade,id DESC,tipo LIMIT '.$p['size'].' OFFSET '.$p['offset'],$params);
+    $query=pending_ordered_query($s,$f);
+    $items=rows($d,$query['sql'].' LIMIT '.$p['size'].' OFFSET '.$p['offset'],$query['params']);
     return ['summary'=>$summary,'rows'=>$items,'paging'=>$p,'state'=>['p'=>'pendencias-servico','q'=>$f['q'],'tipo'=>$f['tipo']]];
 }
 function pending_page(PDO $d,array $g):void{
@@ -97,7 +97,7 @@ function pending_page(PDO $d,array $g):void{
     $f=$r['state'];$categories=pending_categories();$s=$r['summary'];
     echo '<div class="panel"><h2>Pendências operacionais</h2><p class="muted">Orçamentos aprovados ou concluídos. Cada categoria conta uma vez por orçamento; o número de registros envolvidos aparece na tabela. Não são gerados lançamentos automaticamente.</p><form method="get" class="list-controls"><input type="hidden" name="p" value="pendencias-servico"><label>Pesquisar<input type="search" name="q" maxlength="150" value="'.h($f['q']).'" placeholder="Orçamento ou cliente"></label><label>Categoria<select name="tipo"><option value="">Todas</option>';
     foreach($categories as $k=>$data)echo '<option value="'.h($k).'"'.($f['tipo']===$k?' selected':'').'>'.h($data[0]).'</option>';
-    echo '</select></label><div class="actions"><button>Filtrar</button><a class="btn secondary" href="?p=pendencias-servico">Limpar</a></div></form></div><div class="grid report-metrics">';
+    echo '</select></label><div class="actions"><button>Filtrar</button><a class="btn secondary" href="?p=pendencias-servico">Limpar</a></div></form><div class="actions"><a class="btn secondary" href="'.list_url(array_replace($f,['p'=>'pendencias-servico-csv'])).'">Exportar resultados (CSV)</a></div></div><div class="grid report-metrics">';
     metric('Pendências identificadas',(string)array_sum($s),'Categorias por orçamento');
     metric('Requerem atenção',(string)($s['agenda_atrasada']+$s['receita_vencida']),'Instalações e receitas em atraso');
     metric('Revisão de registros',(string)($s['estoque_revisar']+$s['receita_manual']+$s['garantia_manual']),'Movimentações e registros manuais');
