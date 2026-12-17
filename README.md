@@ -1,5 +1,5 @@
 # Rede Express — Gestão de redes de proteção
-**Bacuri Digital | versão 1.0.0-rc.2 (candidata à homologação)**
+**Bacuri Digital | versão 1.0.0-rc.3 (candidata à homologação)**
 
 Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependências Composer. Reimplementação do fluxo de orçamento do sistema Rede & Cia com arquitetura SaaS. Não sobrescreve o legado.
 
@@ -34,3 +34,6 @@ As outras imagens da pasta `docs/screenshots` são registros históricos da vers
 ## Atualizações
 
 Consulte [CHANGELOG.md](CHANGELOG.md) e [docs/ATUALIZACAO.md](docs/ATUALIZACAO.md).
+
+### Segurança da RC.3
+Limites de login por IP/e-mail e por IP, expiração por inatividade (30 minutos) e duração máxima (12 horas), remoção do cookie ao sair. Sessões anteriores exigem novo login. Execute `php tests/auth-security.php`. A validação HTTP autenticada e a concorrência em MariaDB permanecem pendentes.
