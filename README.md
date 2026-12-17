@@ -1,5 +1,5 @@
 # Rede Express — Gestão de redes de proteção
-**Bacuri Digital | versão 1.0.0-rc.4 (candidata à homologação)**
+**Bacuri Digital | versão 1.0.0-rc.5 (candidata à homologação)**
 
 Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependências Composer. Reimplementação do fluxo de orçamento do sistema Rede & Cia com arquitetura SaaS. Não sobrescreve o legado.
 
@@ -40,3 +40,6 @@ Limites de login por IP/e-mail e por IP, expiração por inatividade (30 minutos
 
 ### Produtividade RC.4
 Clientes, imóveis e orçamentos com pesquisa no banco, paginação de 25/50/100 linhas e ordenação. Orçamentos com filtros de situação e período; CSV continua exportando todos os registros. Histórico por cliente com imóveis e orçamentos. Valores orçados não são receitas. Rotina opcional `php cli/backup.php` para backups locais; configure cron após teste. Importador utiliza identificação do imóvel quando o cliente histórico não foi informado, sem unificar tais clientes automaticamente.
+
+### Qualidade RC.5
+Painel de revisão exclusivo do gestor: normalização, sugestões de duplicidade, identificação genérica e comparação de contatos e vínculos. Diagnóstico somente leitura, limitado a 2.000 clientes por empresa. Nomes semelhantes são comparados por inicial; contatos exatos também cruzam iniciais. Não confirma identidade nem unifica registros. Execute `php tests/quality.php`.
