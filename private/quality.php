@@ -76,7 +76,7 @@ function quality_page(PDO $d,array $g):void {
     $items=$result[$mode==='generic'?'generic':'pairs'];$pg=list_paging(count($items),$g['pg']??1,25);
     foreach(array_slice($items,$pg['offset'],$pg['size']) as $item){
         if($mode==='generic'){quality_card($item);continue;}
-        echo '<section class="quality-pair"><div class="actions"><b>'.(int)$item['score'].' pontos</b><span class="muted">'.h(implode(' · ',$item['reasons'])).'</span></div><div class="quality-compare">';quality_card($item['a']);quality_card($item['b']);echo '</div></section>';
+        echo '<section class="quality-pair"><div class="actions"><b>'.(int)$item['score'].' pontos</b><span class="muted">'.h(implode(' · ',$item['reasons'])).'</span></div><div class="quality-compare">';quality_card($item['a']);quality_card($item['b']);echo '</div><a class="btn secondary" href="?p=revisar-unificacao&amp;a='.(int)$item['a']['id'].'&amp;b='.(int)$item['b']['id'].'">Revisar unificação</a></section>';
     }
     if(!$items)echo '<p>Nenhum candidato encontrado.</p>';
     list_nav(['paging'=>$pg,'state'=>['p'=>'qualidade','mode'=>$mode]]);echo '</div>';
