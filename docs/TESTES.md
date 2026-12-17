@@ -116,3 +116,21 @@ Resultados informados pelo operador da instalação cPanel, sem certificação i
 - Executar testes HTTP somente em janela ociosa, com Bacuri inicialmente desabilitada e demo-segura habilitada; não abrir sessão operacional real enquanto o teste ativar temporariamente a Bacuri. Não executar testes MariaDB em banco cadastrado. A homologação HTTP RC.8.5 não gerou lançamentos operacionais reais.
 - Testar regras: integration-control.php, integration-admin.php, integration-readiness.php, integration-prepare.php e regressões schedule-pilot.php, consumption-pilot.php, receivable-pilot.php, warranty-pilot.php, service-cost-report.php e service-flow.php em tests/.
 - Teste completo de restauração, auditoria independente, carga, mobile e impressão continuam pendentes.
+
+## RC.9 — acompanhamento operacional (17/12/2026)
+
+Resultados confirmados nos logs fornecidos pelo operador do servidor cPanel; não equivalem a certificação independente.
+
+| Etapa | Regras PHP | MariaDB descartável | HTTP |
+|---|---|---|---|
+| RC.9.1 Pendências | `tests/service-pending.php` OK | `tests/service-pending-mariadb.php` OK | `tests/service-pending-http.php` OK |
+| RC.9.2 Alertas | `tests/dashboard-alerts.php` OK | Reutiliza consultas homologadas da RC.9.1 | `tests/dashboard-alerts-http.php` OK |
+| RC.9.3 Indicadores | `tests/service-tracking.php` OK | `tests/service-tracking-mariadb.php` OK | `tests/service-tracking-http.php` OK |
+| RC.9.4 CSV | `tests/service-pending-csv.php` OK | `tests/service-pending-csv-mariadb.php` OK | `tests/service-pending-csv-http.php` OK |
+
+- Bancos descartáveis com sufixos _rede_pendingtest, _rede_trackingtest e _rede_pendingcsvtest: criação, execução e remoção confirmadas. Nunca usar banco cadastrado.
+- HTTP: acesso gestor nas empresas habilitadas, superadministrador/operador/Rede&Cia bloqueados nas rotas de serviço, busca e filtros, identidade externa ignorada, CSRF e POST autenticado bloqueados nas rotas de leitura. RC.9.2 ocultou alertas em perfis não autorizados.
+- RC.9.3: múltiplas instalações, cancelamentos, registros manuais, datas futuras, período, percentuais independentes da paginação e ausência de serviços. RC.9.4: comparação do CSV HTTP com consulta local, todas as páginas, ordem, UTF-8, caracteres especiais e proteção contra fórmulas (regras e MariaDB), filtros, cache desabilitado e arquivo vazio com cabeçalho.
+- HTTP verificou assinaturas das tabelas operacionais de demo-segura e bacuri e preservação do controle/auditoria administrativa. Contas temporárias removidas. Testes não alteram lançamentos nem alternam habilitações; não executar em horário com usuários gravando dados, pois a verificação de integridade compara o estado antes/depois.
+- Estado ao final: bacuri CONTROLADO/SIM, demo-segura PILOTO/SIM, redeecia BLOQUEADO/NAO. Não executar automaticamente o teste RC.8.5 que exige Bacuri inicialmente desabilitada. A unificação tem controle independente.
+- Sem DDL novo. A consolidação documental e backup final não substituem o teste de restauração em ambiente descartável. Homologação visual/mobile/impressão completa, carga, auditoria independente e escrita operacional integrada em empresa real não foram concluídas.
