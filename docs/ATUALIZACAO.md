@@ -38,3 +38,12 @@ Atualizar os arquivos RC.8 em conjunto conforme a versão homologada, preservand
 - Status: `php cli/integration-admin.php status`; histórico: `php cli/integration-admin.php history`. Habilitar e desabilitar Bacuri somente por decisão explícita de superadministrador, via interface ou CLI com confirmação; a Rede&Cia continua fora do escopo de liberação. Não ampliar a lista por edição manual do código.
 - O teste `php tests/integration-release-http.php` exige Bacuri desabilitada e demonstração habilitada; ativa Bacuri temporariamente e retorna ao estado desabilitado, preservando auditoria. Executar apenas em janela ociosa. Testes MariaDB exigem bancos descartáveis não cadastrados.
 - O backup e a consolidação do VERSION não habilitam nenhuma empresa. Estender o escopo ou liberar fluxo real exige avaliação separada. Validar restauração em ambiente descartável.
+
+## RC.9 — acompanhamento e exportação de pendências
+
+Requer a base RC.8 íntegra, com controle de integrações e tabelas já preparadas para as empresas habilitadas. Atualize em conjunto `private/service-pending-export.php`, `private/service-pending.php`, `private/service-tracking.php`, `private/service-flow.php`, `public/index.php` e os testes RC.9 do mesmo commit. Instale os novos módulos privados antes dos arquivos chamadores; o CSV reutiliza a proteção de textos de `private/management-report.php`.
+
+- Não existe migração de schema RC.9. Não execute init, importação, carga demo, preparação estrutural ou habilitação automática. Preserve config.php, chaves, contas e bancos.
+- Aplique lint e os testes PHP indicados em TESTES.md. Os testes MariaDB usam banco descartável não cadastrado. Testes HTTP exigem cURL, HTTPS da instalação e janela ociosa; usam contas temporárias e não alternam o estado administrativo.
+- Para uma instalação com RC.9.1 a RC.9.4 já homologadas, a consolidação atualiza apenas VERSION, README.md, CHANGELOG.md, docs/TESTES.md e docs/ATUALIZACAO.md. Faça backup prévio desses arquivos, regressão e backup final privado com `php cli/backup.php`. Confirme status das integrações e das unificações separadamente. Preserve permissões de arquivos estáticos existentes.
+- Se necessário, reverta os arquivos alterados a partir do backup anterior correspondente, sem restaurar indiscriminadamente bancos de dados. Valide a restauração de bancos em ambiente descartável; não modifique as habilitações para realizar a consolidação.
