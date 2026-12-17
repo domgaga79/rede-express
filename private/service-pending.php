@@ -75,11 +75,16 @@ SQL;
     }
     return ['sql'=>$sql,'params'=>$params];
 }
-function pending_load(PDO $d,array $g,string $today):array{
-    $f=pending_filter($g);$s=pending_source($today,$f);
+// Reutilizado no painel e na central: uma única consulta agregada.
+function pending_summary(PDO $d,array $s):array{
     $summary=array_fill_keys(array_keys(pending_categories()),0);
     foreach(rows($d,'SELECT tipo,COUNT(*) AS n FROM ('.$s['sql'].') pend GROUP BY tipo',$s['params']) as $r)
         $summary[$r['tipo']]=(int)$r['n'];
+    return $summary;
+}
+function pending_load(PDO $d,array $g,string $today):array{
+    $f=pending_filter($g);$s=pending_source($today,$f);
+    $summary=pending_summary($d,$s);
     $total=$f['tipo']===''?array_sum($summary):$summary[$f['tipo']];
     $p=list_paging($total,$g['pg']??1,25);
     $sql='SELECT * FROM ('.$s['sql'].') pend';$params=$s['params'];
@@ -104,4 +109,44 @@ function pending_page(PDO $d,array $g):void{
     }
     echo '</tbody></table></div>';if(!$r['rows'])echo '<p class="muted">Nenhuma pendência encontrada para os filtros selecionados.</p>';
     list_nav($r);echo '</div>';
+}
+
+function pending_dashboard_groups(array $summary):array{
+    $groups=[
+        'atencao'=>['Atrasos','4',['agenda_atrasada','receita_vencida']],
+        'revisao'=>['Revisões','2',['estoque_revisar','receita_manual','garantia_manual']],
+        'pendente'=>['Etapas pendentes','1',['agenda_faltante','consumo_faltante','receita_faltante','garantia_faltante']]
+    ];
+    $categories=pending_categories();$out=[];
+    foreach($groups as $key=>[$label,$color,$types]){
+        $items=[];$n=0;
+        foreach($types as $type){
+            $count=max(0,(int)($summary[$type]??0));$n+=$count;
+            $items[$type]=['label'=>$categories[$type][0],'n'=>$count];
+        }
+        $out[$key]=['label'=>$label,'color'=>$color,'n'=>$n,'items'=>$items];
+    }
+    return $out;
+}
+function pending_dashboard_html(array $summary):string{
+    $groups=pending_dashboard_groups($summary);$total=array_sum(array_column($groups,'n'));
+    $html='<section class="panel" id="dashboard-alertas"><div class="actions" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Alertas operacionais</h2><a class="btn secondary" href="?p=pendencias-servico">Ver todas as pendências</a></div>';
+    if($total===0)return $html.'<p class="muted" style="margin:0">Nenhuma pendência identificada nos orçamentos aprovados ou concluídos.</p></section>';
+    $html.='<p class="muted" style="margin:0 0 14px">Ocorrências por categoria de orçamento; um serviço pode ter mais de uma pendência.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">';
+    foreach($groups as $key=>$group){
+        $html.='<div style="border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0"><div class="actions" style="justify-content:space-between"><h3 style="font-size:14px;margin:0">'.h($group['label']).'</h3><span class="tag status-'.$group['color'].'" data-alerta="'.h($key).'">'.$group['n'].'</span></div>';
+        foreach($group['items'] as $type=>$item){
+            $html.='<p style="margin:9px 0 0;font-size:13px"><a href="?p=pendencias-servico&amp;tipo='.h($type).'">'.h($item['label']).' <strong>'.$item['n'].'</strong></a></p>';
+        }
+        $html.='</div>';
+    }
+    return $html.'</div></section>';
+}
+function pending_dashboard(PDO $d):void{
+    try{
+        echo pending_dashboard_html(pending_summary($d,pending_source(date('Y-m-d'),pending_filter([]))));
+    }catch(PDOException $ex){
+        error_log('Rede Express: consulta de alertas operacionais indisponível.');
+        echo '<section class="panel" id="dashboard-alertas"><h2>Alertas operacionais</h2><p class="muted">Não foi possível consultar as pendências agora. Tente novamente mais tarde.</p></section>';
+    }
 }
