@@ -1,5 +1,5 @@
 # Rede Express — Gestão de redes de proteção
-**Bacuri Digital | versão 1.0.0-rc.7 (piloto integrado homologado)**
+**Bacuri Digital | versão 1.0.0-rc.8 (controle de integrações homologado)**
 
 Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependências Composer. Reimplementação do fluxo de orçamento do sistema Rede & Cia com arquitetura SaaS. Não sobrescreve o legado.
 
@@ -9,7 +9,7 @@ Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependênc
 - Clientes, imóveis, orçamentos com até 300 ambientes, cálculo por item, desconto à vista, parcelamento sem desconto, duplicação, CSV, proposta imprimível (salvar em PDF pelo navegador), link WhatsApp com mensagem.
 - CRM por situação com pesquisa, totais, cinco oportunidades iniciais por etapa e expansão individual, agenda, equipes, materiais, movimentações de estoque e saldos, financeiro com contas e pagamentos registrados manualmente, garantias, auditoria básica.
 - Inteligência comercial, financeira, operacional e de estoque; central gerencial com 36 indicadores, filtros, CSV UTF-8 protegido contra fórmulas e impressão/PDF pelo navegador. Relatórios exclusivos do gestor, por empresa.
-- Piloto RC.7 exclusivo do gestor de demo-segura: agendamento, consumo integrado, recebíveis, custos históricos de materiais, garantias e fluxo centralizado por serviço.
+- Fluxo integrado RC.7/RC.8, exclusivo do gestor de empresa expressamente habilitada: agendamento, consumo integrado, recebíveis, custos históricos de materiais, garantias e fluxo centralizado por serviço.
 - Personalização da marca, preço padrão e informações comerciais da empresa, usuários gestor/operador, mudança de senha.
 - Landing page animada e identidade visual próprias. Galeria com captura real do CRM em produção e imagens históricas renderizadas localmente.
 
@@ -17,7 +17,7 @@ Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependênc
 Leia [docs/INSTALACAO-CPANEL.md](docs/INSTALACAO-CPANEL.md). O diretório público deve ser exclusivamente `public/`. Nunca exponha `private/`, `cli/`, arquivos SQL ou o config com credenciais. O ZIP não inclui dados reais, senhas originais ou configuração de produção.
 
 ## Desenvolvimento
-`php tests/calc.php` verifica as regras principais de cálculo. `php tests/legacy-validation.php` cobre o fallback de preço e a rejeição de divergências financeiras e de área com dados sintéticos. Execute ambos antes do deploy. Os testes HTTP locais foram executados em uma cópia com adaptador SQLite de teste (arquivo tests/sqlite-adapter.php), pois o ambiente local não disponibilizava PDO MySQL. O adaptador não é carregado pelo produto. O deploy MariaDB e a homologação HTTP de unificação na demonstração e dos relatórios RC.6 e do piloto RC.7 foram confirmados pelo operador em 17/12/2026; a homologação visual completa, mobile e de impressão permanece pendente conforme o checklist. O JavaScript e a responsividade em navegador não foram testados de ponta a ponta porque a navegação Chromium local estava bloqueada pela política do ambiente. As telas PNG foram renderizadas a partir do HTML/CSS retornado pelo PHP com dados fictícios, com ajustes de layout para o renderizador e sem execução de JS.
+`php tests/calc.php` verifica as regras principais de cálculo. `php tests/legacy-validation.php` cobre o fallback de preço e a rejeição de divergências financeiras e de área com dados sintéticos. Execute ambos antes do deploy. Os testes HTTP locais foram executados em uma cópia com adaptador SQLite de teste (arquivo tests/sqlite-adapter.php), pois o ambiente local não disponibilizava PDO MySQL. O adaptador não é carregado pelo produto. O deploy MariaDB e a homologação HTTP de unificação na demonstração e dos relatórios RC.6, do piloto RC.7 e do controle RC.8 foram confirmados pelo operador em 17/12/2026; a homologação visual completa, mobile e de impressão permanece pendente conforme o checklist. O JavaScript e a responsividade em navegador não foram testados de ponta a ponta porque a navegação Chromium local estava bloqueada pela política do ambiente. As telas PNG foram renderizadas a partir do HTML/CSS retornado pelo PHP com dados fictícios, com ajustes de layout para o renderizador e sem execução de JS.
 
 ## Escopo e limites
 MVP implantado, ainda não homologado integralmente. Cobrança manual (sem gateway, fatura ou suspensão automática por vencimento), CRM de orçamentos (sem leads externos), PDF pelo navegador (sem arquivo PDF gerado no servidor), WhatsApp por link (sem API), estoque e financeiro básicos (sem NF-e, conciliação, trava geral de saldo negativo, integração bancária ou apuração contábil por serviço; no piloto RC.7 há bloqueio de baixa integrada sem saldo e custo histórico de materiais), auditoria parcial. Não há upload de anexos, recuperação por e-mail, MFA ou gestão granular de permissões. O operador acessa os módulos operacionais, inclusive financeiro, e o gestor também configura usuários e marca. Sem exclusão de registros na interface. A migração precisa de revisão de divergências de valores, registros inválidos e dados duplicados. Não importa senhas legadas, logs ou arquivos anexos; usuários novos devem ser cadastrados.
@@ -58,12 +58,19 @@ Unificação manual exclusiva do gestor, com escolha de campos, auditoria e reve
 - Sem migração de schema; unificação permanece habilitada somente na demonstração na instalação homologada.
 - Em 17/12/2026 o operador confirmou consultas e CSV nas três empresas, regressões e homologação HTTP (acesso gestor, bloqueio anônimo/operador, CSRF, filtro inválido, exportação sem cache e isolamento de CSV em duas empresas). Testes de impressão, responsividade/mobile, carga e auditoria independente não concluídos. A versão é uma candidata a lançamento, não uma certificação de segurança.
 
-### Fluxo integrado RC.7 — piloto fechado
+### Fluxo integrado RC.7 e controle RC.8
 - RC.7.1: gestor agenda instalação a partir de orçamento aprovado, com prévia, confirmação, trava e verificação de conflitos.
 - RC.7.2: baixa de materiais por instalação em execução ou concluída; quantidade decimal, saldo suficiente, custo unitário histórico, vínculo e bloqueio de duplicidade.
 - RC.7.3: geração de contas a receber à vista pelo valor líquido ou cartão pelo bruto, parcelas em centavos e vencimentos mensais; pagamento efetivo continua manual.
 - RC.7.4: custos por serviço, referência comercial e margem após materiais, N/D para dados incompletos; despesas financeiras separadas para evitar dupla contagem. Não calcula lucro líquido.
 - RC.7.5: emissão de garantia com validade explícita, instalação concluída, origem auditada e proteção contra duplicidades; situação e observações ficam no pós-venda.
 - RC.7.6: fluxo centralizado somente leitura, filtros, etapas independentes e acesso aos módulos; integração não significa pagamento integral nem garantia vigente. Cabeçalhos da tabela corrigidos e CSS confirmado no desktop.
-- Homologação PHP, MariaDB descartável e HTTP das seis etapas confirmada pelo operador em 17/12/2026. Todas as funções novas permanecem restritas a gestor de demo-segura (`bacuridi_rede_demo_b`); não há ativação para empresas reais. Os módulos manuais fora do piloto permanecem existentes.
+- Homologação PHP, MariaDB descartável e HTTP das seis etapas confirmada pelo operador em 17/12/2026. A homologação funcional do piloto ocorreu em demo-segura. Na RC.8, a Bacuri Digital (`bacuri`) foi incluída no escopo controlado e a ativação/desativação administrativa foi homologada, sem gerar lançamentos reais. A Rede&Cia permanece fora do escopo. Os módulos manuais continuam disponíveis.
 - As novas tabelas de consumo, recebíveis e garantias integradas foram preparadas somente na demonstração. Não executar migrações indiscriminadas. Prévia, CSRF, isolamento, transações, testes de duplicidade e limpeza de registros fictícios não substituem auditoria independente, teste de carga ou homologação mobile completa.
+
+### Administração e prontidão RC.8
+- Controle por empresa, bloqueio por padrão, confirmação por identificador e senha administrativa, auditoria e desativação que alcança sessões existentes.
+- Diagnóstico estrutural somente leitura: tabelas, colunas, chaves, vínculos e InnoDB. Não constitui certificação de integridade operacional.
+- Preparação RC.8.4 restringe o DDL a cinco tabelas integradas, com backup recente e trava de escrita. As três empresas possuem 12 tabelas básicas e 5 integradas compatíveis; os registros da Rede&Cia foram confrontados por assinatura antes e depois.
+- Estado homologado em 17/12/2026: demo-segura habilitada, bacuri elegível e desabilitada, redeecia bloqueada. A habilitação permanente de Bacuri é uma decisão explícita do administrador. A unificação de cadastros tem controle separado, não alterado aqui.
+- A homologação HTTP da liberação Bacuri verificou permissões, ativação/desativação, auditoria e preservação de registros; não executou escrita operacional integrada na empresa real. Testes de carga, restauração integral, auditoria independente e homologação mobile/impressão continuam pendentes.
