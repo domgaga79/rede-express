@@ -55,3 +55,11 @@ A RC.10 não altera schema, permissões ou interface. Os novos módulos são CLI
 Antes da instalação documental: executar release-gate.php e release-security.php (ambos CLI), e conferir status de integrações e unificações. Depois: conferir VERSION = 1.0.0-rc.10, gerar backup com cli/backup.php e verificar seu identificador com cli/release-restore.php verify BACKUP_ID. Não executar restauração em bancos cadastrados nem repetir testes destrutivos. Não executar init, importação, carga demo ou habilitação automática. Se o backup falhar, investigar antes de considerar a implantação concluída. Em rollback documental, preservar os bancos e a configuração.
 
 Esta consolidação é uma candidata a lançamento; valide o checklist visual e a decisão de escopo em TESTES.md antes da versão estável.
+
+## 1.0.0 — lançamento controlado
+
+Pré-requisitos: RC.10 consolidada e ajustes de Minha conta, olho da senha e proposta implantados (até commit 52b176d2bace54c52cf12ec0ccdcbe200f852a5c), confirmação do escopo controlado pelo operador e janela ociosa. A consolidação troca apenas VERSION, README.md, CHANGELOG.md, docs/TESTES.md e docs/ATUALIZACAO.md. Não altera código operacional, registros, configuração, credenciais, schema ou permissões. Preserve os arquivos estáticos públicos e as habilitações.
+
+Antes de consolidar: backup dos cinco arquivos, lint de public/index.php, regressão local (não repetir testes de escrita em produção), cli/release-gate.php e cli/release-security.php; status de integração/unificação. Se qualquer teste falhar, interrompa. Gerar e verificar backup dos quatro bancos com cli/backup.php e cli/release-restore.php verify BACKUP_ID. Conferir VERSION = 1.0.0 depois da instalação, sem executar init, importação, DDL, restauração real ou ativação automática. Se houver necessidade de rollback documental, restaurar os cinco arquivos do backup anterior e investigar sem sobrescrever bancos.
+
+A versão estável destina-se ao lançamento controlado descrito em TESTES.md; a validação móvel e de impressão é amostral e os demais limites de homologação permanecem.
