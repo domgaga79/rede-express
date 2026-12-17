@@ -15,3 +15,8 @@ $r=['empresa_id'=>2,'slug'=>'demo-segura','db_name'=>'bacuridi_rede_demo_b','hab
 ia_ok(integration_admin_stored($e,null)===0&&integration_admin_stored($e,$r)===1);
 ia_deny(fn()=>integration_admin_stored($e,array_replace($r,['db_name'=>'outro'])));
 echo "OK: administração geral, confirmação, senha, estado anterior e identidade do piloto.\n";
+
+$b=['id'=>3,'slug'=>'bacuri','db_name'=>'bacuridi_rede_demo_a','ativo'=>1];
+ia_ok(integration_admin_payload($b,$u,array_replace($g,['confirmacao'=>'bacuri']))===['enable'=>true,'expected'=>0]);
+ia_deny(fn()=>integration_admin_payload($b,$u,$g));
+echo "OK: confirmação administrativa individual da Bacuri.\n";
