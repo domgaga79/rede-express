@@ -47,7 +47,7 @@ if($p==='login'){
 $u=isset($_SESSION['uid'])?one($db,'SELECT * FROM usuarios WHERE id=? AND ativo=1',[(int)$_SESSION['uid']]):null;if(!$u)redirect('login');
 if($p==='logout'&&$ispost){auth_end_session();redirect('login');}
 $super=$u['perfil']==='super'&&$u['empresa_id']===null;$manager=$u['perfil']==='gestor';$e=null;$d=null;$settings=null;
-if(!$super){try{$e=company((int)$u['empresa_id']);if(!$e||!$e['ativo']){http_response_code(403);exit('Empresa inativa. Entre em contato com a administração.');}$d=tenant($e);$settings=one($d,'SELECT * FROM configuracoes WHERE id=1');}catch(Throwable $ex){error_log($ex->getMessage());http_response_code(503);exit('Ambiente indisponível.');}}
+if(!$super){try{$e=company((int)$u['empresa_id']);if(!$e||!$e['ativo']){http_response_code(403);exit('Empresa inativa. Entre em contato com a administração.');}$d=tenant($e);$e=integration_enrich($db,$e);$settings=one($d,'SELECT * FROM configuracoes WHERE id=1');}catch(Throwable $ex){error_log($ex->getMessage());http_response_code(503);exit('Ambiente indisponível.');}}
 $id=max(0,(int)($_GET['id']??0));$action=post('action');
 $allowed=$super?['dashboard','empresas','senha']:['dashboard','orcamentos','orcamento','proposta','crm','csv','senha','cliente-historico',...array_keys($modules),...($manager?['configuracoes','usuarios','logs','qualidade','revisar-unificacao','historico-unificacoes','relatorios-comerciais','relatorios-financeiros','relatorios-operacionais','relatorios-estoque','relatorios-gerenciais','relatorios-gerenciais-csv','agendar-instalacao','consumo-instalacao','gerar-recebiveis','custos-servico','emitir-garantia','fluxo-servico']:[])];if(!in_array($p,$allowed,true)){http_response_code(404);exit('Página não encontrada.');}
 if(in_array($p,['agendar-instalacao','consumo-instalacao','gerar-recebiveis','custos-servico','emitir-garantia','fluxo-servico'],true)&&!schedule_pilot($e,$u)){http_response_code(404);exit('Página não encontrada.');}
@@ -57,6 +57,7 @@ if(in_array($p,['relatorios-gerenciais','relatorios-gerenciais-csv','custos-serv
 if($p==='relatorios-gerenciais-csv'&&$manager){management_report_export($d,$_GET,(string)($settings['nome']??$e['nome']));}
 try{if($ispost){
  if($d){$writeKey=tenant_write_lock($d);register_shutdown_function(static function() use($d,$writeKey){try{tenant_write_unlock($d,$writeKey);}catch(Throwable $ex){error_log('Falha ao liberar trava de escrita.');}});}
+ if(in_array($p,['agendar-instalacao','consumo-instalacao','gerar-recebiveis','emitir-garantia'],true)){$e=integration_enrich($db,$e);if(!schedule_pilot($e,$u)){http_response_code(404);exit('Página não encontrada.');}}
  if($p==='emitir-garantia'&&schedule_pilot($e,$u)){warranty_apply($d,$id,(int)$u['id'],$_POST,date('Y-m-d'));redirect('emitir-garantia&id='.$id.'&ok=1');}
  elseif($p==='gerar-recebiveis'&&schedule_pilot($e,$u)){receivable_apply($d,$id,(int)$u['id'],$_POST,date('Y-m-d'));redirect('gerar-recebiveis&id='.$id.'&ok=1');}
  elseif($p==='consumo-instalacao'&&schedule_pilot($e,$u)){consumption_apply($d,$id,(int)$u['id'],$_POST,date('Y-m-d'));redirect('consumo-instalacao&id='.$id.'&ok=1');}
