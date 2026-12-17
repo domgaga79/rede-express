@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 if(PHP_SAPI!=='cli')exit(1);
-require __DIR__.'/../private/bootstrap.php';
-require __DIR__.'/../private/release-audit.php';
-require __DIR__.'/../private/integration-control.php';
-require __DIR__.'/../private/merge-pilot.php';
-require __DIR__.'/../private/release-gate.php';
+require_once __DIR__.'/../private/bootstrap.php';
+require_once __DIR__.'/../private/release-audit.php';
+require_once __DIR__.'/../private/integration-control.php';
+require_once __DIR__.'/../private/merge-pilot.php';
+require_once __DIR__.'/../private/release-gate.php';
 if($argc!==1){fwrite(STDERR,"Uso: php cli/release-gate.php\n");exit(2);}
 $fails=0;
 $check=static function(string $label,bool $ok)use(&$fails):void{
