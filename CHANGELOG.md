@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.0.0-rc.5.1 — 2026-12-17
+- Unificação manual de clientes com escolha dos campos, prévia validada, preservação dos vínculos e auditoria transacional.
+- Reversão com verificações de alterações posteriores; histórico filtrável; confirmação explícita e autorização de gestor por empresa.
+- Trava cooperativa nos POSTs empresariais e scripts oficiais de importação/provisionamento; SQL direto e scripts externos exigem manutenção.
+- Ativação administrativa individual, desabilitada por padrão. Migração da tabela de auditoria por empresa.
+- Homologação em MariaDB e HTTP na demonstração: operador bloqueado, CSRF, contenção CLI/HTTP, dois POSTs concorrentes com um único sucesso, reversão integral dos registros testados. Não constitui auditoria independente nem teste de carga.
+
 ## 1.0.0-rc.5 — 2026-12-17
 - Painel de qualidade de clientes, exclusivo do gestor, com comparação lado a lado e acesso ao histórico.
 - Normalização de nomes e contatos, sugestões por pontuação e tratamento separado de identificações genéricas.
