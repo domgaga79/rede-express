@@ -44,9 +44,9 @@ function merge_history_page(PDO $d,array $e,array $g):void {
     echo '<div class="panel"><h2>Histórico de unificações</h2><a href="?p=qualidade">Voltar à qualidade</a>';
     if(!merge_pilot($e)||!merge_ready($d)){echo '<p>Piloto não habilitado neste ambiente.</p></div>';return;}
     $f=merge_history_filters($g);$st=$f['state'];
-    echo '<form method="get" class="list-filters"><input type="hidden" name="p" value="historico-unificacoes"><label>Situação<select name="status">';
+    echo '<form method="get" class="merge-history-filters"><input type="hidden" name="p" value="historico-unificacoes"><label>Situação<select name="status">';
     foreach([''=>'Todas','ativa'=>'Ativa','revertida'=>'Revertida'] as $v=>$label)echo '<option value="'.$v.'"'.($st['status']===$v?' selected':'').'>'.$label.'</option>';
-    echo '</select></label><label>ID do cliente<input name="cliente" inputmode="numeric" value="'.h($st['cliente']).'"></label><label>De<input type="date" name="inicio" value="'.h($st['inicio']).'"></label><label>Até<input type="date" name="fim" value="'.h($st['fim']).'"></label><button>Filtrar</button><a href="?p=historico-unificacoes">Limpar</a></form>';
+    echo '</select></label><label>ID do cliente<input name="cliente" inputmode="numeric" value="'.h($st['cliente']).'"></label><label>De<input type="date" name="inicio" value="'.h($st['inicio']).'"></label><label>Até<input type="date" name="fim" value="'.h($st['fim']).'"></label><div class="merge-filter-actions"><button type="submit">Filtrar</button><a class="btn secondary" href="?p=historico-unificacoes">Limpar</a></div></form>';
     $total=(int)one($d,'SELECT COUNT(*) AS n FROM cliente_unificacoes'.$f['sql'],$f['params'])['n'];
     $pg=list_paging($total,$g['pg']??1,25);
     foreach(rows($d,'SELECT * FROM cliente_unificacoes'.$f['sql'].' ORDER BY id DESC LIMIT '.$pg['size'].' OFFSET '.$pg['offset'],$f['params']) as $r){
