@@ -28,3 +28,7 @@ As imagens foram obtidas renderizando HTML/CSS produzido pela aplicação com da
 - Executar `php tests/calc.php` e `php tests/legacy-validation.php` na versão RC.2.
 - Homologar importação com dados sintéticos em banco descartável, incluindo repetição sem duplicação, falhas de gravação e revisão manual de discrepâncias. Importação não é atômica por registro de ponta a ponta; conferir clientes/imóveis órfãos em caso de falha.
 - Testar login gestor/operador, CSRF, sessão, tentativa de acesso a ID de outra empresa, orçamento, proposta, CRM, botão Editar e mobile. Não executar testes destrutivos sobre dados reais.
+
+## RC.3
+A RC.2 teve lint e testes de cálculo/validação executados com sucesso no ambiente implantado, conforme relato do operador. O backup de um banco operacional foi restaurado em banco descartável e os totais e contagens coincidiram. As rotas privadas testadas responderam 403/404. Isso não equivale a certificação de segurança.
+Para RC.3: `php tests/auth-security.php` verifica regras puras. Testar login, logout, expiração, bloqueio e concorrência em ambiente descartável; não provocar bloqueios em usuários/IPs de produção. Testar autorização autenticada entre tenants. Nenhuma migração de schema necessária.
