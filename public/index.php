@@ -5,6 +5,7 @@ require __DIR__.'/../private/auth-security.php';
 require __DIR__.'/../private/listings.php';
 require __DIR__.'/../private/quality.php';
 require __DIR__.'/../private/merge-review.php';
+require __DIR__.'/../private/tenant-write-lock.php';
 $modules=require __DIR__.'/../private/modules.php';
 header('X-Content-Type-Options: nosniff');header('X-Frame-Options: DENY');header('Referrer-Policy: same-origin');header('Cache-Control: no-store');
 header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
@@ -37,6 +38,7 @@ if(!$super){try{$e=company((int)$u['empresa_id']);if(!$e||!$e['ativo']){http_res
 $id=max(0,(int)($_GET['id']??0));$action=post('action');
 $allowed=$super?['dashboard','empresas','senha']:['dashboard','orcamentos','orcamento','proposta','crm','csv','senha','cliente-historico',...array_keys($modules),...($manager?['configuracoes','usuarios','logs','qualidade','revisar-unificacao']:[])];if(!in_array($p,$allowed,true)){http_response_code(404);exit('Página não encontrada.');}
 try{if($ispost){
+ if($d){$writeKey=tenant_write_lock($d);register_shutdown_function(static function() use($d,$writeKey){try{tenant_write_unlock($d,$writeKey);}catch(Throwable $ex){error_log('Falha ao liberar trava de escrita.');}});}
  if($p==='senha'){if(!password_verify(post('atual'),$u['senha']))throw new InvalidArgumentException('Senha atual incorreta.');password_ok(post('nova'));q($db,'UPDATE usuarios SET senha=? WHERE id=?',[password_hash(post('nova'),PASSWORD_DEFAULT),$u['id']]);session_regenerate_id(true);}
  elseif($super&&$p==='empresas'){if(!company($id))throw new InvalidArgumentException('Empresa inexistente.');$date=post('vencimento')?:null;q($db,'UPDATE empresas SET plano=?,mensalidade=?,vencimento=?,ativo=? WHERE id=?',[post('plano'),positive(post('mensalidade')),$date,post('ativo')==='1'?1:0,$id]);}
  elseif(!$super&&$p==='orcamento'){if($action==='duplicate'){$r=one($d,'SELECT * FROM orcamentos WHERE id=?',[$id]);if(!$r)throw new InvalidArgumentException('Orçamento inexistente.');$r['titulo'].=' (cópia)';$r['status']='Rascunho';$new=save_quote($d,$r,rows($d,'SELECT * FROM orcamento_itens WHERE orcamento_id=?',[$id]));audit($d,(int)$u['id'],'Duplicou orçamento #'.$id);redirect('orcamento&id='.$new);} $r=[];foreach(['cliente_id','imovel_id','titulo','malha','cor','gancho','desconto','parcelas','status','obs'] as $k)$r[$k]=post($k);$new=save_quote($d,$r,quote_items(),$id);audit($d,(int)$u['id'],'Salvou orçamento #'.$new);redirect(($action==='preview'?'proposta':'orcamento').'&id='.$new.'&ok=1');}
