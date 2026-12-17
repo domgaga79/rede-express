@@ -32,3 +32,6 @@ As imagens foram obtidas renderizando HTML/CSS produzido pela aplicação com da
 ## RC.3
 A RC.2 teve lint e testes de cálculo/validação executados com sucesso no ambiente implantado, conforme relato do operador. O backup de um banco operacional foi restaurado em banco descartável e os totais e contagens coincidiram. As rotas privadas testadas responderam 403/404. Isso não equivale a certificação de segurança.
 Para RC.3: `php tests/auth-security.php` verifica regras puras. Testar login, logout, expiração, bloqueio e concorrência em ambiente descartável; não provocar bloqueios em usuários/IPs de produção. Testar autorização autenticada entre tenants. Nenhuma migração de schema necessária.
+
+## RC.4
+RC.3 teve lint, testes de regras e atributos de cookie confirmados pelo operador. Backup multitenant executado manualmente e hashes conferidos; cron configurado, execução periódica ainda não comprovada. Importador recebeu ajuste de identificação histórica. Para RC.4 executar `php tests/listings.php` e testes anteriores. Homologar filtros, paginação, histórico, CSV completo, navegação mobile e isolamento autenticado. Não confundir teste de regras puras com teste SQL real.
