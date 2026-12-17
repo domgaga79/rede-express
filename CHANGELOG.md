@@ -1,5 +1,16 @@
 # Histórico
 
+## 1.0.0-rc.7 — 2026-12-17
+- RC.7.1: agendamento a partir de orçamento aprovado, prévia, confirmação e conflitos de agenda.
+- RC.7.2: consumo por instalação, saldo, custo unitário histórico e bloqueios de duplicidade.
+- RC.7.3: recebíveis à vista/cartão, centavos exatos, vencimentos mensais e pagamento manual.
+- RC.7.4: custos históricos de materiais, referência comercial, margem parcial, N/D e caixa separado; relatório somente leitura.
+- RC.7.5: emissão de garantia com validade explícita, origem auditada, proteção do vínculo e acompanhamento pelo pós-venda.
+- RC.7.6: visão centralizada do fluxo, filtro, pendências, etapas independentes, atalhos e tabela responsiva; correção de quebra de cabeçalhos e versão de cache do CSS.
+- Homologação PHP, MariaDB e HTTP das seis etapas confirmada pelo operador em 17/12/2026, com dados fictícios e limpeza das contas de teste. Piloto permanece exclusivo do gestor de demo-segura, sem habilitação real.
+- Arquivos estáticos públicos devem ser legíveis pelo Apache (0644); correção confirmada por HTTP 200, Content-Type text/css e captura desktop. Banco real não recebeu as novas tabelas do piloto.
+- Permanecem pendentes a homologação mobile/ impressão completa, auditoria independente, teste de carga e liberação controlada para empresas reais.
+
 ## 1.0.0-rc.6 — 2026-12-17
 - RC.6.1–6.2: dashboard comercial, comparação de períodos equivalentes, funil por situação, ranking de clientes/ambientes, oportunidades e tratamento de históricos sem revisão.
 - RC.6.3: inteligência financeira com pagamentos realizados, pendências, vencimentos e horizontes de 7/15/30 dias.
