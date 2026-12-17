@@ -71,7 +71,7 @@ function flow_page(PDO $d,int $id,array $g):void{
     $where=$p['sql'];$args=$p['params'];$total=(int)one($d,'SELECT COUNT(*) AS n FROM orcamentos'.$where,$args)['n'];
     $paging=list_paging($total,$g['page']??1,25);
     $rs=rows($d,'SELECT id,titulo,status,total,bruto FROM orcamentos'.$where.' ORDER BY criado DESC,id DESC LIMIT '.$paging['size'].' OFFSET '.$paging['offset'],$args);
-    echo '<div class="panel"><div class="table"><table><tr><th>Serviço</th><th>Orçamento</th><th>Agenda</th><th>Consumo</th><th>Recebíveis</th><th>Custos</th><th>Garantias</th></tr>';
+    echo '<div class="panel"><div class="table service-flow-table"><table><tr><th>Serviço</th><th>Orçamento</th><th>Agenda</th><th>Consumo</th><th>Recebíveis</th><th>Custos</th><th>Garantias</th></tr>';
     foreach($rs as $q){
         $s=flow_load($d,$q,$today)['estados'];
         echo '<tr><td><a href="?p=fluxo-servico&amp;id='.(int)$q['id'].'">#'.(int)$q['id'].' · '.h($q['titulo']).'</a></td><td>'.h($q['status']).'</td><td>'.h($s['agenda']).'</td><td>'.h($s['consumo']).'</td><td>'.h($s['recebiveis']).'</td><td>'.h($s['custos']).'</td><td>'.h($s['posvenda']).'</td></tr>';
