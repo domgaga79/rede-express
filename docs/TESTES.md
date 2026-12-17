@@ -53,3 +53,28 @@ Instalar client-merge.php, merge-pilot.php, merge-review.php e index.php. A exec
 
 ## RC.5.1 — conclusão da homologação em 17/12/2026
 O operador confirmou lint, regressões, teste MariaDB descartável, combinação de campos e reversão pela interface, autorização por perfil, CSRF, contenção CLI/HTTP e concorrência de dois POSTs independentes: uma operação aceita e uma rejeitada, auditoria única, restauração integral dos registros fictícios comparados. A tabela de auditoria foi preparada em todas as empresas, com habilitação restrita à demonstração. Contagens e agregados da empresa real conferidos sem divergências; não equivale a checksum de todos os registros. `tests/merge-http.php` e `tests/merge-http-race.php` são específicos da demonstração implantada, criam contas temporárias e exigem janela ociosa. Não executar contra dados reais. Comando de ativação administrativa introduzido após esses testes: requer validação antes de uso real. Testes de carga, auditoria independente e homologação mobile completa permanecem pendentes.
+
+## RC.6 — homologação de inteligência gerencial (17/12/2026)
+Conforme saídas do terminal fornecidas pelo operador, lint e regressões das seis etapas aprovados no servidor cPanel/MariaDB. Consultas de todos os módulos e CSV gerencial confirmados nas três empresas.
+
+| Validação | Resultado |
+|---|---|
+| `php tests/commercial.php` | OK: períodos, métricas, comparação |
+| `php tests/financial-report.php` | OK: filtros, referências, horizontes |
+| `php tests/operational-report.php` | OK: filtros, equipes, conclusão |
+| `php tests/stock-report.php` | OK: filtros, saldo, reposição e estimativas |
+| `php tests/management-report.php` | OK: 36 indicadores, CSV, fórmulas e N/D |
+| Consulta SQL dos relatórios nas três empresas | OK |
+| `php tests/reports-http.php` | OK: anônimo/operador bloqueados, gestor autorizado, CSRF e método POST rejeitado |
+| CSV HTTP | OK: data inválida rejeitada, download sem cache, conteúdo idêntico à consulta local |
+| Isolamento HTTP | OK: parâmetros de outra empresa não alteram CSV em ambas as sessões testadas |
+| Usuários temporários | Removidos pelo teste |
+| Unificação | Habilitada somente em demo-segura; bacuri e redeecia desabilitadas |
+| Conferência visual, mobile e PDF | Pendente |
+| Carga, auditoria independente e homologação completa do produto | Pendente |
+
+A demonstração retornou 62 orçamentos, 25 instalações e 15 materiais; o relatório da Rede&Cia retornou 856 orçamentos, 786 clientes com orçamento e R$ 1.658.249,01 de volume líquido histórico, sem revisão da situação comercial. Os agregados coincidiram com verificações anteriores, não equivalendo a checksum de todos os registros.
+
+`tests/reports-http.php` é um teste CLI específico da instalação homologada. Executar em horário ocioso, com cURL, HTTPS e as empresas demo-segura e bacuri ativas. Cria contas temporárias nesses ambientes e as remove; não acessa Rede&Cia durante o teste HTTP. Não use o teste para provocar bloqueios de autenticação. Dados comerciais não são gravados pelo teste. A comparação exata de CSV pressupõe ausência de alterações simultâneas durante a execução.
+
+Checklist visual: nos cinco relatórios, validar desktop e mobile, filtro e limpar, legibilidade dos cards monetários e rolagem de tabelas; na central, imprimir/salvar PDF e conferir ausência de menu, cortes de colunas e identificação de empresa/período. Não considerar o marcador data-print como confirmação de saída PDF.
