@@ -89,3 +89,22 @@ function client_history(PDO $d,int $id,array $g):void {
     foreach(['Anterior'=>$pg2['page']-1,'Próxima'=>$pg2['page']+1] as $label=>$n)if($n>=1&&$n<=$pg2['pages'])echo '<a class="btn secondary" href="'.list_url(['p'=>'cliente-historico','id'=>$id,'pg'=>$pg['page'],'ipg'=>$n]).'">'.h($label).'</a>';
     echo '</div></div></div>';
 }
+
+/* Data registrada: a importação mantém a data_cadastro original em criado. */
+function quote_list_date(mixed $value):string {
+    if(!is_string($value)||!preg_match('/^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?)?$/D',$value))return '—';
+    $date=list_date(substr($value,0,10));
+    return $date===''?'—':substr($date,8,2).'/'.substr($date,5,2).'/'.substr($date,0,4);
+}
+function quote_list_table(array $rs):void{
+    echo '<div class="table quote-list"><table><thead><tr><th>Orçamento</th><th>Cliente</th><th class="quote-date">Medição / cadastro</th><th class="quote-number">Área</th><th class="quote-number">Valor à vista</th><th>Situação</th><th>Ações</th></tr></thead><tbody>';
+    foreach($rs as $r){
+        $id=(int)$r['id'];
+        $status=array_search($r['status'],['Rascunho','Enviado','Negociação','Aprovado','Recusado','Concluído'],true);
+        $date=quote_list_date($r['criado']??null);
+        echo '<tr><td class="quote-name"><a href="?p=orcamento&amp;id='.$id.'">#'.$id.' · '.h($r['titulo']).'</a></td><td class="quote-customer">'.h($r['cliente']).'</td><td class="quote-date">'.h($date).'</td><td class="quote-number">'.number_format((float)$r['area'],2,',','.').'&nbsp;m²</td><td class="quote-number">'.h(str_replace(' ', "\u{00A0}", money($r['total']))).'</td><td><span class="tag quote-status status-'.($status===false?'unknown':$status).'">'.h($r['status']).'</span></td><td><div class="quote-actions"><a class="btn quote-edit" href="?p=orcamento&amp;id='.$id.'">Editar</a><a class="btn" href="?p=proposta&amp;id='.$id.'">Ver proposta</a></div></td></tr>';
+    }
+    echo '</tbody></table></div>';
+    if(!$rs)echo '<p class="muted">Nenhum orçamento cadastrado.</p>';
+    else echo '<p class="muted quote-date-note">Data registrada no orçamento (cadastro original nos importados); não há data de medição separada.</p>';
+}
