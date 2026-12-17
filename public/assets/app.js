@@ -19,3 +19,7 @@ if (mobileMenu) {
     mobileMenu.setAttribute('aria-expanded', String(open));
   });
 }
+
+// Unificações: não usar manipuladores inline (CSP script-src self).
+document.addEventListener('submit',e=>{const f=e.target;if(!f.matches('form[data-merge-submit]'))return;if(f.dataset.sent){e.preventDefault();return;}f.dataset.sent='1';f.querySelectorAll('button[type=submit],button:not([type])').forEach(b=>b.disabled=true);});
+window.addEventListener('pageshow',()=>{document.querySelectorAll('form[data-merge-submit]').forEach(f=>{delete f.dataset.sent;f.querySelectorAll('button[type=submit],button:not([type])').forEach(b=>b.disabled=false);});});
