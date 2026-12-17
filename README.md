@@ -1,5 +1,5 @@
 # Rede Express — Gestão de redes de proteção
-**Bacuri Digital | versão 1.0.0-rc.9 (acompanhamento operacional homologado)**
+**Bacuri Digital | versão 1.0.0-rc.10 (revisão técnica final homologada no cPanel)**
 
 Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependências Composer. Reimplementação do fluxo de orçamento do sistema Rede & Cia com arquitetura SaaS. Não sobrescreve o legado.
 
@@ -83,3 +83,13 @@ Unificação manual exclusiva do gestor, com escolha de campos, auditoria e reve
 - CSV de pendências (`?p=pendencias-servico-csv`): todos os resultados dos filtros, sem limite de página; UTF-8 com BOM, separador ponto e vírgula, proteção contra fórmulas em campos de texto, cache privado desabilitado e cabeçalho mesmo sem registros.
 - RC.9 é somente leitura, sem migração de schema e sem alteração das permissões. Na implantação homologada em 17/12/2026, demo-segura e bacuri estavam habilitadas e redeecia bloqueada; regressões e testes HTTP confirmados pelo operador, com registros operacionais e auditoria administrativa preservados. Testes MariaDB usaram bancos descartáveis removidos. Não houve homologação de escrita integrada em empresa real.
 - A validação visual completa em desktop/mobile, impressão, carga, restauração integral da versão e auditoria independente continuam pendentes. Consulte TESTES.md e ATUALIZACAO.md em docs/.
+
+### RC.10 — revisão para lançamento
+
+- Integridade: 126 verificações nos três bancos operacionais (42 por empresa), sem ocorrências de integridade. Na Rede&Cia, 92 apontamentos históricos de cálculo foram revisados: 81 itens e 11 totais, dentro dos limites documentados; valores originais preservados.
+- Segurança da implantação: 27 verificações locais/HTTP, zero pendências, incl. bloqueio de arquivos privados, cabeçalhos, cookies, rotas anônimas e CSRF.
+- Recuperação: quatro dumps e configuração conferidos; restauração demonstrativa em banco exclusivo, 18 tabelas e 481 registros idênticos à origem; banco e usuário descartáveis removidos.
+- Desempenho: 33 operações/99 amostras sequenciais, zero falhas ou revisões; maior tempo local PHP/SQL 40,89 ms. Sem teste de carga.
+- Revisão final: 32 scripts de regressão aprovados, gate com zero pendências, perímetro reconfirmado e backup rede-20261217-202409-6b572d íntegro.
+- Estado da implantação: integrações Bacuri e demo-segura habilitadas; Rede&Cia bloqueada. Unificações só na demonstração. Nenhuma ativação, DDL ou recálculo histórico nesta versão.
+- A RC.10 é candidata a lançamento, não certificação de segurança nem lançamento comercial irrestrito. A aprovação visual desktop/mobile/impressão completa, carga simultânea, auditoria independente, recuperação integral em ambiente isolado e escrita integrada real ainda têm escopos pendentes. Consulte docs/TESTES.md.
