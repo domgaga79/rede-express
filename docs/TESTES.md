@@ -162,3 +162,17 @@ Resultados confirmados nos logs fornecidos pelo operador do servidor cPanel; nã
 - O ensaio `php cli/release-restore.php demo BACKUP_ID --confirm=bacuridi_rede_restoretest` recebe por stdin a senha de um usuário descartável exclusivamente dedicado a esse banco de teste e exige banco vazio não cadastrado, origem demo-segura com identidade exata e ausência de privilégios extras. Nenhum banco cadastrado é destino.
 - Executar em janela ociosa com backup recente. Compara a estrutura (SHOW CREATE TABLE), contagens e hash de todas as linhas, ordenadas pela chave primária, entre a demonstração atual e a restauração. Também compara a origem antes/depois. Não imprime linhas, hashes de dados ou senhas. Se a origem mudou desde o backup, a comparação pode falhar mesmo com dump recuperável. Em falha após início da importação, recriar exclusivamente o destino descartável antes de repetir.
 - Verificar todos os dumps não equivale a restaurá-los: somente demo-segura é importada neste ensaio. Não testa recuperação integral do central, da chave ou dos bancos reais, nem a aplicação em um ambiente restaurado. Remover banco e usuário descartáveis após aprovação; nenhuma habilitação modificada pela rotina.
+
+### Resultado RC.10.3 (17/12/2026)
+
+- Lint, testes preliminares, quatro dumps gzip/SHA-256 e hash da configuração aprovados, backup rede-20261217-173115-b04a6d.
+- Banco e usuário exclusivos bacuridi_rede_restoretest criados. Restauração de demo-segura aprovada: 18 tabelas, 481 registros, estrutura e conteúdo integralmente iguais, origem preservada.
+- A recuperação dos demais bancos não foi executada; limpeza do destino e usuário descartáveis ainda precisa ser confirmada.
+
+## RC.10.4 — baseline de desempenho (preparada)
+
+- `php tests/release-performance.php`: primeira amostra, mediana, máximo, três execuções, resultado estável e critérios de revisão.
+- `php cli/release-performance.php`: três medições sequenciais de cada função de listagem (25 registros), relatórios e central gerencial, nas três empresas com identidade fixa. Pendências, indicadores e alertas apenas nas empresas habilitadas. Transações READ ONLY com snapshot; limite de 3 segundos por instrução MariaDB, configuração apenas da sessão.
+- Registra primeira execução, mediana e máximo, sem imprimir registros. Limiar de triagem escolhido para este ensaio: mediana >= 500 ms ou máximo >= 1000 ms. EXPLAIN resume passos, varreduras ALL, temporárias, filesort e maior estimativa de linhas. Tais indicadores não justificam índices automaticamente.
+- Executar em horário ocioso. Código de saída 0 sem revisões/falhas; 1 falha; 2 revisão de latência. Sem DDL, alteração de permissões ou escrita de dados empresariais.
+- Mede PHP/SQL localmente, sem renderização, HTTP autenticado, concorrência, estresse ou garantias de escalabilidade. Homologação no servidor pendente.
