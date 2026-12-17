@@ -192,3 +192,15 @@ Resultados confirmados nos logs fornecidos pelo operador do servidor cPanel; nã
 - Regredir testes unitários locais indicados na instalação, verificar perímetro HTTP e gerar/validar backup final. Não repetir testes que criam usuários ou alteram estado de empresas sem planejamento.
 - Limites remanescentes: segurança independente, carga simultânea, recuperação integral de bancos reais/central em ambiente isolado, validação visual mobile/impressão completa e escrita integrada em empresa real. A revisão não autoriza liberar Rede&Cia ou habilitar unificação em empresa real. O comando legado de habilitação de unificação ainda exige VERSION RC.5.1; a revisão não modifica esse controle.
 - A revisão final ainda não foi executada no servidor; VERSION permanece 1.0.0-rc.9 até a consolidação posterior.
+
+### Resultado RC.10.5 — 17/12/2026
+
+- 32 scripts de regressão aprovados. A tentativa inicial do gate parou antes do diagnóstico por inclusão duplicada de integration-control.php; correção com require_once e teste de dependências publicada em b71101a949dfeb838fda3ba89ab527f39ce93cf4. Novo teste e execução PHP aprovados.
+- Gate: catálogo, identidade, conta ativa, estados administrativos, 42 regras por empresa e limites das 92 ocorrências históricas da Rede&Cia confirmados; zero pendências. Segurança HTTP repetida: 27/27, zero pendências.
+- Backup rede-20261217-202409-6b572d: quatro dumps gzip/SHA-256 e configuração íntegros. Este backup antecede a consolidação de VERSION; gerar e conferir novo backup após a atualização documental.
+- Estado confirmado: bacuri e demo-segura com integrações habilitadas; redeecia bloqueada. Unificação habilitada apenas na demonstração, tabelas preparadas nas três. Nenhuma alteração de estado.
+- RC.10 tecnicamente homologada nos critérios acima. Antes de declarar 1.0.0 estável, obter aprovação explícita da validação visual desktop/mobile e impressão/PDF em demonstração e do escopo de lançamento. Testes de carga concorrente, auditoria independente, recuperação integral e operação integrada em empresa real permanecem limitações, e não são certificados por este gate.
+
+### Checklist de aceitação manual
+
+Em demo-segura, com dados fictícios: login/logout e navegação via desktop/mobile; listagem de orçamentos, filtros, moeda/área/data, versões e ações; edição e proposta/impressão PDF, sem dados cortados; CRM, agenda, financeiro, estoque, garantias e relatórios; dashboards, pendências e fluxo por serviço; telas administrativas com perfis autorizados. Não utilizar registros reais para validações de escrita nem liberar empresas adicionais. Registrar resultado e eventuais correções antes da decisão de lançamento.
