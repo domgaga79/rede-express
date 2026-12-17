@@ -1,14 +1,23 @@
 <?php
 declare(strict_types=1);
-// Pilot explicitly enabled by a private local marker; no real tenant is eligible.
+// Per-company opt-in. Production markers must be created by the administrator after homologation.
+function merge_marker(array $e):?string {
+    $id=(int)($e['id']??0);$slug=$e['slug']??'';$db=$e['db_name']??'';
+    if($id<1||!is_string($slug)||!preg_match('/^[a-z0-9-]{2,80}$/D',$slug)||!is_string($db)||!preg_match('/^[A-Za-z0-9_]+$/D',$db))return null;
+    return __DIR__.'/merge-enabled-'.$id.'-'.hash('sha256',$slug.':'.$db);
+}
 function merge_pilot(array $e):bool {
-    return ($e['slug']??'')==='demo-segura'&&is_file(__DIR__.'/merge-pilot.enabled');
+    $path=merge_marker($e);
+    return $path!==null&&(is_file($path)||(($e['slug']??'')==='demo-segura'&&is_file(__DIR__.'/merge-pilot.enabled')));
+}
+function merge_authorized(array $e,array $u):bool {
+    return ($u['perfil']??'')==='gestor'&&(int)($u['empresa_id']??0)>0&&(int)$u['empresa_id']===(int)($e['id']??0)&&merge_pilot($e);
 }
 function merge_ready(PDO $d):bool {
     return (bool)one($d,"SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='cliente_unificacoes'");
 }
 function merge_pilot_post(PDO $d,array $e,array $u):never {
-    if(!merge_pilot($e)||!merge_ready($d)||$u['perfil']!=='gestor')throw new InvalidArgumentException('Operação não liberada.');
+    if(!merge_authorized($e,$u)||!merge_ready($d))throw new InvalidArgumentException('Operação não liberada.');
     if(post('confirmacao')!=='CONFIRMO')throw new InvalidArgumentException('Confirmação obrigatória.');
     $actor='gestor #'.(int)$u['id'];
     if(post('action')==='merge'){
@@ -42,7 +51,7 @@ function merge_history_filters(array $g):array {
 function merge_date_br(string $v):string {return (new DateTimeImmutable($v))->format('d/m/Y H:i:s');}
 function merge_history_page(PDO $d,array $e,array $g):void {
     echo '<div class="panel"><h2>Histórico de unificações</h2><a href="?p=qualidade">Voltar à qualidade</a>';
-    if(!merge_pilot($e)||!merge_ready($d)){echo '<p>Piloto não habilitado neste ambiente.</p></div>';return;}
+    if(!merge_pilot($e)||!merge_ready($d)){echo '<p>Unificação não habilitada neste ambiente.</p></div>';return;}
     $f=merge_history_filters($g);$st=$f['state'];
     echo '<form method="get" class="merge-history-filters"><input type="hidden" name="p" value="historico-unificacoes"><label>Situação<select name="status">';
     foreach([''=>'Todas','ativa'=>'Ativa','revertida'=>'Revertida'] as $v=>$label)echo '<option value="'.$v.'"'.($st['status']===$v?' selected':'').'>'.$label.'</option>';
@@ -52,7 +61,7 @@ function merge_history_page(PDO $d,array $e,array $g):void {
     foreach(rows($d,'SELECT * FROM cliente_unificacoes'.$f['sql'].' ORDER BY id DESC LIMIT '.$pg['size'].' OFFSET '.$pg['offset'],$f['params']) as $r){
         $s=json_decode($r['snapshot'],true,512,JSON_THROW_ON_ERROR);
         echo '<section class="quality-pair"><div class="actions"><h3>Operação #'.(int)$r['id'].'</h3><span class="tag">'.($r['revertido']?'Revertida':'Ativa').'</span></div><p>'.h($s['principal']['nome']).' (#'.(int)$r['principal_id'].') ← '.h($s['secundario']['nome']).' (#'.(int)$r['secundario_id'].')</p><p>'.h(merge_date_br($r['criado'])).' · '.h($r['operador']).($r['revertido']?' · Revertida em '.h(merge_date_br($r['revertido'])).' por '.h($r['reversor']):'').'</p><p>Vínculos transferidos: '.count($s['vinculos_secundario']['imoveis']).' imóvel(is) · '.count($s['vinculos_secundario']['orcamentos']).' orçamento(s)</p>';
-        if(!$r['revertido'])echo '<form method="post" action="?p=historico-unificacoes" onsubmit="if(this.dataset.sent)return false;this.dataset.sent=1;this.querySelector(\'button\').disabled=true;">'.csrf().'<input type="hidden" name="action" value="undo"><input type="hidden" name="merge_id" value="'.(int)$r['id'].'"><label>Digite CONFIRMO para reverter<input name="confirmacao" required autocomplete="off"></label><button class="secondary">Reverter unificação</button></form>';
+        if(!$r['revertido'])echo '<form method="post" action="?p=historico-unificacoes" data-merge-submit>'.csrf().'<input type="hidden" name="action" value="undo"><input type="hidden" name="merge_id" value="'.(int)$r['id'].'"><label>Digite CONFIRMO para reverter<input name="confirmacao" required autocomplete="off"></label><button class="secondary">Reverter unificação</button></form>';
         echo '</section>';
     }
     if(!$total)echo '<p>Nenhuma unificação encontrada.</p>';
