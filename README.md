@@ -37,7 +37,21 @@ Código destinado à Bacuri Digital. Não publicar em repositório público sem 
 
 ![CRM em produção com dados fictícios](docs/screenshots/crm-producao.webp)
 
-As outras imagens da pasta `docs/screenshots` são registros históricos da versão inicial, não capturas atuais.
+### Histórico visual — versão inicial
+
+As imagens abaixo são prévias históricas renderizadas a partir do HTML/CSS do sistema, com dados fictícios e sem execução de JavaScript. Elas ilustram os módulos, mas não representam a interface atual da versão 1.0.0.
+
+| Painel | Orçamentos |
+|---|---|
+| ![Painel histórico](docs/screenshots/dashboard.png) | ![Orçamentos históricos](docs/screenshots/orcamentos.png) |
+
+| Agenda | Estoque |
+|---|---|
+| ![Agenda histórica](docs/screenshots/agenda.png) | ![Estoque histórico](docs/screenshots/estoque.png) |
+
+| Financeiro | Garantias |
+|---|---|
+| ![Financeiro histórico](docs/screenshots/financeiro.png) | ![Garantias históricas](docs/screenshots/garantias.png) |
 
 ## Atualizações
 
