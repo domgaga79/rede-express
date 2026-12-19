@@ -1,4 +1,7 @@
 # Rede Express — Gestão de redes de proteção
+
+[![Rede Express - qualidade](https://github.com/domgaga79/rede-express/actions/workflows/quality.yml/badge.svg)](https://github.com/domgaga79/rede-express/actions/workflows/quality.yml)
+
 **Bacuri Digital | versão 1.0.0 — lançamento controlado**
 
 Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependências Composer. Reimplementação do fluxo de orçamento do sistema Rede & Cia com arquitetura SaaS. Não sobrescreve o legado.
@@ -101,3 +104,7 @@ Unificação manual exclusiva do gestor, com escolha de campos, auditoria e reve
 - Escopo de implantação: Bacuri e demo-segura com integrações habilitadas; Rede&Cia bloqueada; unificação habilitada só na demonstração. A versão não libera novos fluxos nem altera dados históricos.
 - A designação 1.0.0 identifica o lançamento controlado do MVP, não auditoria independente, certificação, SLA ou aceite de implantação irrestrita. Carga concorrente, recuperação integral em ambiente isolado dos bancos reais/central e escrita integrada em empresa real continuam pendentes.
 - A consolidação documental precisa de aprovação do operador, revisão final no cPanel e backup verificado; siga docs/ATUALIZACAO.md. Os resultados de cada etapa RC acima são históricos.
+
+## CI no GitHub
+
+O [workflow de qualidade](.github/workflows/quality.yml) executa lint PHP 8.4 e cinco testes de regras com dados fictícios: cálculos, limites de login e sessão, validação de importação histórica, listagens e qualidade cadastral. Não conecta ao banco nem executa testes HTTP, migrações ou deploy. A homologação de integração continua descrita em [docs/TESTES.md](docs/TESTES.md).
