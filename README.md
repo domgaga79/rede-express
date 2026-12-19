@@ -1,5 +1,7 @@
 # Rede Express — Gestão de redes de proteção
 
+[Arquitetura e ambiente de homologação](docs/ARQUITETURA.md)
+
 [![Rede Express - qualidade](https://github.com/domgaga79/rede-express/actions/workflows/quality.yml/badge.svg)](https://github.com/domgaga79/rede-express/actions/workflows/quality.yml)
 
 **Bacuri Digital | versão 1.0.0 — lançamento controlado**
