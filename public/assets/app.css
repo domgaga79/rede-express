@@ -178,3 +178,9 @@
   .proposal-table tr{break-inside:avoid}
   .proposal-table th,.proposal-table td{padding:6pt 5pt}
 }
+
+/* BACURI-SCROLLBAR-V1 */
+@media screen {
+ html { overflow-y: scroll; }
+ @supports (scrollbar-gutter: stable) { html { overflow-y: auto; scrollbar-gutter: stable; } }
+}
