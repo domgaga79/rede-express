@@ -30,8 +30,31 @@ Leia [docs/INSTALACAO-CPANEL.md](docs/INSTALACAO-CPANEL.md). O diretório públi
 ## Escopo e limites
 MVP implantado, com versão 1.0.0 preparada para lançamento controlado; homologação integral de todos os cenários não realizada. Cobrança manual (sem gateway, fatura ou suspensão automática por vencimento), CRM de orçamentos (sem leads externos), PDF pelo navegador (sem arquivo PDF gerado no servidor), WhatsApp por link (sem API), estoque e financeiro básicos (sem NF-e, conciliação, trava geral de saldo negativo, integração bancária ou apuração contábil por serviço; no piloto RC.7 há bloqueio de baixa integrada sem saldo e custo histórico de materiais), auditoria parcial. Não há upload de anexos, recuperação por e-mail, MFA ou gestão granular de permissões. O operador acessa os módulos operacionais, inclusive financeiro, e o gestor também configura usuários e marca. Sem exclusão de registros na interface. A migração precisa de revisão de divergências de valores, registros inválidos e dados duplicados. Não importa senhas legadas, logs ou arquivos anexos; usuários novos devem ser cadastrados.
 
-## Licenciamento
-Código destinado à Bacuri Digital. Não publicar em repositório público sem decisão do proprietário. Não inclui arquivos de terceiros do sistema antigo.
+## Direitos autorais e licenciamento
+
+Copyright (c) 2026 Bacuri Digital - Iuri Abreu Garcia.
+
+Todos os direitos reservados sobre o codigo
+proprietario de titularidade de seus autores.
+
+A disponibilizacao publica do repositorio nao
+constitui concessao de licenca comercial gratuita.
+
+O uso comercial do codigo proprietario depende
+de autorizacao expressa ou licenciamento.
+
+Licencas anteriores, componentes de terceiros
+e direitos previstos nos termos do GitHub
+permanecem respeitados.
+
+Contratacao: https://bacuridigital.com
+
+All rights reserved over original proprietary code.
+Third-party licenses remain unaffected.
+
+Consulte [COPYRIGHT.md](COPYRIGHT.md).
+
+Não inclui arquivos de terceiros do sistema antigo.
 
 ## Galeria
 
