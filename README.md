@@ -8,6 +8,8 @@
 
 Aplicação web responsiva em PHP 8.2+ e MariaDB/MySQL, sem VPS e sem dependências Composer. Reimplementação do fluxo de orçamento do sistema Rede & Cia com arquitetura SaaS. Não sobrescreve o legado.
 
+[Conhecer os módulos da Rede Express](https://rede.bacuridigital.com/) · A página também permite solicitar uma demonstração.
+
 ## Funcionalidades
 - Administração geral: empresas ativas/bloqueadas, plano, mensalidade contratada e vencimento. Provisionamento manual seguro via terminal.
 - Banco central com usuários e cadastro de empresas, mais um banco operacional exclusivo por empresa e credenciais cifradas. Cada requisição operacional resolve o banco pela sessão e cadastro central; não pelo ID informado na URL.
